@@ -1,0 +1,1137 @@
+---
+import '../styles/global.css';
+import { personal, socials, skills, interests, projects, experience, siteUrl } from '../data/portfolio';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+const priorityMap: Record<string, { size: string; weight: string; style: string }> = {
+  'Angular':      { size: 'text-5xl md:text-7xl', weight: 'font-bold', style: '' },
+  'TypeScript':   { size: 'text-5xl md:text-7xl', weight: 'font-semibold', style: 'italic' },
+  'JavaScript':   { size: 'text-4xl md:text-6xl', weight: 'font-medium', style: '' },
+  'Node.js':      { size: 'text-4xl md:text-6xl', weight: 'font-bold', style: '' },
+  'Next.js':      { size: 'text-4xl md:text-6xl', weight: 'font-light', style: 'italic' },
+  'Java':         { size: 'text-5xl md:text-7xl', weight: 'font-light', style: '' },
+  'Git':          { size: 'text-4xl md:text-6xl', weight: 'font-semibold', style: '' },
+  'PostgreSQL':   { size: 'text-4xl md:text-6xl', weight: 'font-medium', style: 'italic' },
+  'Tailwind CSS': { size: 'text-4xl md:text-6xl', weight: 'font-bold', style: '' },
+  'React':        { size: 'text-5xl md:text-7xl', weight: 'font-medium', style: '' },
+};
+
+const defaultStyles = [
+  { size: 'text-xl md:text-2xl', weight: 'font-light', style: '' },
+  { size: 'text-lg md:text-xl', weight: 'font-normal', style: 'italic' },
+  { size: 'text-xl md:text-2xl', weight: 'font-medium', style: '' },
+];
+
+const skillStyles = skills.map((skill, i) => ({
+  skill,
+  ...(priorityMap[skill] || defaultStyles[i % defaultStyles.length]),
+}));
+---
+
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{personal.name} — {personal.title}</title>
+    <meta name="description" content={personal.seoDescription} />
+    <meta name="author" content={personal.name} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={siteUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${personal.name} — ${personal.title}`} />
+    <meta property="og:description" content={personal.seoDescription} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content={`${personal.name} Portfolio`} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={`${siteUrl}/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${personal.name} — ${personal.title}`} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${personal.name} — ${personal.title}`} />
+    <meta name="twitter:description" content={personal.seoDescription} />
+    <meta name="twitter:image" content={`${siteUrl}/og-image.png`} />
+
+    <!-- Favicon & Theme -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f5f0" media="(prefers-color-scheme: light)" />
+
+    <!-- Fonts (only those actually used) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": `${personal.name} Portfolio`,
+          "url": siteUrl,
+          "description": personal.seoDescription,
+        },
+        {
+          "@type": "ProfilePage",
+          "mainEntity": {
+            "@type": "Person",
+            "name": personal.name,
+            "url": siteUrl,
+            "email": `mailto:${personal.email}`,
+            "jobTitle": personal.title,
+            "worksFor": [
+              {
+                "@type": "Organization",
+                "name": "Matrix42",
+              },
+              {
+                "@type": "Organization",
+                "name": "Valannia",
+              },
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kuopio",
+              "addressCountry": "FI",
+            },
+            "sameAs": socials.map(s => s.url),
+            "knowsAbout": skills,
+          },
+        },
+      ],
+    })} />
+
+    <script is:inline>
+      const theme = localStorage.getItem('theme') || 'dark';
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+    </script>
+  </head>
+  <body class="transition-colors duration-500 th-body">
+
+    <!-- Paper noise texture overlay -->
+    <div class="th-paper-noise" aria-hidden="true">
+      <svg width="100%" height="100%">
+        <filter id="paper-noise">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="6" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#paper-noise)" />
+      </svg>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 th-nav-bg">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
+        <a href="#" class="th-link-hover th-heading-font text-lg md:text-xl italic font-light tracking-[-0.02em] th-text-primary">
+          JFM
+        </a>
+        <div class="hidden md:flex items-center gap-3 relative">
+          <span class="nav-label th-heading-font italic font-light text-xs th-text-accent absolute right-[calc(100%+12px)] whitespace-nowrap pointer-events-none opacity-0 translate-x-2 transition-all duration-300">
+          </span>
+          {[
+            { n: '01', label: 'Experience' },
+            { n: '02', label: 'Skills' },
+            { n: '03', label: 'Interests' },
+            { n: '04', label: 'Selected Works' },
+            { n: '05', label: 'Contact' },
+          ].map(({ n, label }) => (
+            <a href={`#s${n}`} class="nav-section-link font-mono text-[10px] tracking-[0.15em] th-text-muted transition-all duration-300 px-1.5 py-1" data-section={`s${n}`} data-label={label}>
+              {n}
+            </a>
+          ))}
+          <span class="nav-label-right th-heading-font italic font-light text-xs th-text-accent absolute left-[calc(100%+12px)] whitespace-nowrap pointer-events-none opacity-0 -translate-x-2 transition-all duration-300">
+          </span>
+        </div>
+        <div class="flex items-center gap-6">
+          <span class="font-mono text-[9px] tracking-[0.3em] uppercase th-text-muted hidden md:block">Est. Kuopio, <span class="flag-hover" data-flag="FI">Finland</span></span>
+          <ThemeToggle variant="minimal" class="th-text-primary" />
+        </div>
+      </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative flex flex-col justify-end min-h-screen px-6 pt-24 pb-12 overflow-hidden md:pb-20 md:px-12">
+      <!-- Rotated side label -->
+      <div class="absolute items-center hidden -translate-y-1/2 lg:flex left-6 top-1/2">
+        <span class="th-rotated-label font-mono text-[10px] tracking-[0.4em] uppercase th-text-muted">
+          Portfolio — 2026
+        </span>
+      </div>
+
+      <div class="max-w-[1400px] mx-auto w-full">
+        <!-- Top metadata line -->
+        <div class="flex items-center gap-4 mb-8 md:mb-12 reveal-element">
+          <div class="flex-1 th-rule"></div>
+          <span class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-muted">Kuopio, <span class="flag-hover" data-flag="FI">Finland</span></span>
+          <span class="th-text-accent font-mono text-[10px]">&bull;</span>
+          <span class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-muted">{personal.employer}</span>
+          <div class="flex-1 th-rule"></div>
+        </div>
+
+        <!-- Hero name -->
+        <div class="reveal-element">
+          <h1 class="th-hero-name leading-[0.85] tracking-[-0.04em] title-cycle-trigger select-none" style="cursor: pointer;">
+            <span class="block">Jonathan F.</span>
+            <span class="block th-text-accent-subtle">Mertanen</span>
+          </h1>
+        </div>
+
+        <!-- Subtitle row -->
+        <div class="flex flex-col gap-6 mt-6 md:mt-10 md:flex-row md:items-end md:justify-between reveal-element">
+          <div>
+            <p class="title-cycle-text th-subtitle-caps font-mono text-xs md:text-sm tracking-[0.35em] uppercase th-text-muted">
+              <span class="title-cycle-inner">{personal.title}</span>
+            </p>
+            <p class="th-subtitle-caps font-mono text-[10px] md:text-xs tracking-[0.25em] uppercase th-text-muted mt-1 opacity-60">
+              {personal.subtitle}
+            </p>
+          </div>
+          <p class="max-w-md text-base leading-relaxed th-body-text md:text-lg th-text-secondary">
+            {personal.description}
+          </p>
+        </div>
+
+        <!-- Bottom rule -->
+        <div class="mt-8 th-rule md:mt-12 rule-animate"></div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE SECTION ========== -->
+    <section id="s01" class="relative px-6 py-16 md:py-24 md:px-12">
+      <!-- Rotated side label -->
+      <div class="absolute items-center hidden lg:flex left-6 top-16">
+        <span class="th-rotated-label font-mono text-[10px] tracking-[0.4em] uppercase th-text-muted">
+          Experience
+        </span>
+      </div>
+
+      <div class="max-w-[1400px] mx-auto">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+          <!-- Left: Section header -->
+          <div class="md:col-span-4 reveal-element">
+            <span class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-accent block mb-4">Section 01</span>
+            <h2 class="th-section-heading leading-[0.9] tracking-[-0.03em]">
+              Where I've<br /><em class="th-heading-italic">Worked</em>
+            </h2>
+          </div>
+
+          <!-- Right: Experience entries -->
+          <div class="md:col-span-8 md:col-start-5">
+            {experience.map((exp, i) => (
+              <div class="reveal-element">
+                <div class="mb-6 th-rule rule-animate"></div>
+                <div class="flex flex-col gap-4 mb-8 md:flex-row md:items-start md:justify-between">
+                  <div>
+                    <h3 class="th-entry-title text-2xl md:text-3xl tracking-[-0.02em]">{exp.company}</h3>
+                    <p class="mt-1 text-base th-body-text th-text-secondary">{exp.role}</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="font-mono text-[10px] tracking-[0.2em] uppercase th-text-muted" set:html={exp.location.replace('Finland', '<span class="flag-hover" data-flag="FI">Finland</span>').replace('Spain', '<span class="flag-hover" data-flag="ES">Spain</span>')} />
+                    <div class="flex items-center justify-end gap-2 mt-1">
+                      {exp.current && (
+                        <span class="font-mono text-[10px] tracking-[0.2em] uppercase th-text-accent">Current</span>
+                      )}
+                      {exp.duration && (
+                        <span class="font-mono text-[10px] tracking-[0.2em] uppercase th-text-muted">
+                          {exp.current ? `· ${exp.duration}` : exp.duration}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PULL QUOTE ========== -->
+    <section class="relative px-6 py-16 overflow-hidden md:py-28 md:px-12">
+      <div class="max-w-[1400px] mx-auto text-center reveal-element">
+        <div class="relative inline-block">
+          <span class="absolute th-pullquote-mark -top-8 -left-4 md:-top-12 md:-left-8 th-text-accent opacity-20">&ldquo;</span>
+          <blockquote class="th-pullquote leading-[1.1] tracking-[-0.02em] th-text-primary max-w-4xl mx-auto">
+            <em>{personal.tagline}</em>
+          </blockquote>
+          <span class="absolute th-pullquote-mark -bottom-16 -right-4 md:-bottom-20 md:-right-8 th-text-accent opacity-20">&rdquo;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION — TYPE SPECIMEN ========== -->
+    <section id="s02" class="relative px-6 py-16 md:py-24 md:px-12">
+      <div class="absolute items-center hidden lg:flex left-6 top-16">
+        <span class="th-rotated-label font-mono text-[10px] tracking-[0.4em] uppercase th-text-muted">
+          Skills
+        </span>
+      </div>
+
+      <div class="max-w-[1400px] mx-auto">
+        <div class="reveal-element">
+          <span class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-accent block mb-4">Section 02</span>
+          <h2 class="th-section-heading leading-[0.9] tracking-[-0.03em] mb-2">
+            Type<br /><em class="th-heading-italic">Specimen</em>
+          </h2>
+          <p class="max-w-sm mb-12 text-sm th-body-text th-text-muted">A catalog of technologies and tools I work with.</p>
+        </div>
+
+        <div class="mb-10 th-rule rule-animate"></div>
+
+        <!-- Type specimen grid -->
+        <div class="th-type-specimen reveal-element">
+          {skillStyles.map((s, i) => (
+            <span
+              class={`th-specimen-word inline-block mr-4 md:mr-8 mb-2 md:mb-4 th-heading-font ${s.size} ${s.weight} ${s.style} th-text-primary transition-colors duration-300 hover:th-text-accent-hover cursor-default leading-tight`}
+              data-index={i}
+            >
+              {s.skill}
+            </span>
+          ))}
+        </div>
+
+        <div class="mt-10 th-rule rule-animate"></div>
+      </div>
+    </section>
+
+    <!-- ========== INTERESTS SECTION ========== -->
+    <section id="s03" class="relative px-6 py-16 md:py-24 md:px-12">
+      <div class="absolute items-center hidden lg:flex left-6 top-16">
+        <span class="th-rotated-label font-mono text-[10px] tracking-[0.4em] uppercase th-text-muted">
+          Interests
+        </span>
+      </div>
+
+      <div class="max-w-[1400px] mx-auto">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+          <!-- Left column: heading + pull quote -->
+          <div class="md:col-span-5 reveal-element">
+            <span class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-accent block mb-4">Section 03</span>
+            <h2 class="th-section-heading leading-[0.9] tracking-[-0.03em] mb-8">
+              Areas of<br /><em class="th-heading-italic">Interest</em>
+            </h2>
+
+            <!-- Pull quote with hover reveal -->
+            <div class="hidden mt-8 quote-reveal-wrapper md:block">
+              <!-- Circle ring indicator -->
+              <div class="quote-reveal-ring" aria-hidden="true"></div>
+              <div class="pl-6 border-l-2 quote-reveal-inner th-border-accent">
+                <!-- Hidden text (revealed through the circle) -->
+                <p class="text-xl italic leading-snug quote-reveal-hidden th-heading-font md:text-2xl" aria-hidden="true">
+                  "Or sometimes not so useful... but fun!"
+                </p>
+                <!-- Visible text (default) -->
+                <p class="text-xl italic leading-snug quote-reveal-visible th-heading-font md:text-2xl th-text-secondary">
+                  "Creating things that can be useful to users is amazing!"
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: numbered interests -->
+          <div class="md:col-span-7 md:col-start-6">
+            {interests.map((interest, i) => (
+              <div class="reveal-element">
+                <div class="mb-5 th-rule rule-animate"></div>
+                <div class="flex gap-4 mb-8 md:gap-8">
+                  <span class="text-4xl font-light leading-none th-heading-font md:text-5xl th-text-accent opacity-40 shrink-0">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 class="th-entry-title text-xl md:text-2xl tracking-[-0.01em] mb-2">{interest.title}</h3>
+                    <p class="text-sm leading-relaxed th-body-text md:text-base th-text-secondary">{interest.description}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section id="s04" class="relative px-6 py-16 md:py-24 md:px-12">
+      <div class="absolute items-center hidden lg:flex left-6 top-16">
+        <span class="th-rotated-label font-mono text-[10px] tracking-[0.4em] uppercase th-text-muted">
+          Projects
+        </span>
+      </div>
+
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12 reveal-element md:mb-16">
+          <span class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-accent block mb-4">Section 04</span>
+          <h2 class="th-section-heading leading-[0.9] tracking-[-0.03em]">
+            Selected<br /><em class="th-heading-italic">Works</em>
+          </h2>
+        </div>
+
+        {projects.map((project, i) => (
+          <article class="mb-16 reveal-element md:mb-24">
+            <div class="mb-6 th-rule rule-animate md:mb-8"></div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-12">
+              <!-- Project metadata column -->
+              <div class="order-2 md:col-span-3 md:order-1">
+                <div class="space-y-4">
+                  <div>
+                    <span class="font-mono text-[9px] tracking-[0.3em] uppercase th-text-muted block mb-1">Type</span>
+                    <span class="font-mono text-xs th-text-primary">{project.type}</span>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[9px] tracking-[0.3em] uppercase th-text-muted block mb-1">Role</span>
+                    <span class="font-mono text-xs th-text-primary">{project.role}</span>
+                  </div>
+                  {project.duration && (
+                    <div>
+                      <span class="font-mono text-[9px] tracking-[0.3em] uppercase th-text-muted block mb-1">Duration</span>
+                      <span class="font-mono text-xs th-text-primary">{project.duration}</span>
+                    </div>
+                  )}
+                  {project.company && (
+                    <div>
+                      <span class="font-mono text-[9px] tracking-[0.3em] uppercase th-text-muted block mb-1">Company</span>
+                      <span class="font-mono text-xs th-text-primary" set:html={project.company?.replace('Spain', '<span class="flag-hover" data-flag="ES">Spain</span>') || ''} />
+                    </div>
+                  )}
+                  <div>
+                    <span class="font-mono text-[9px] tracking-[0.3em] uppercase th-text-muted block mb-1">Stack</span>
+                    <div class="flex flex-wrap gap-x-2 gap-y-1">
+                      {project.tech.map((t) => (
+                        <span class="font-mono text-[10px] th-text-accent">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Project content column -->
+              <div class="order-1 md:col-span-9 md:col-start-4 md:order-2">
+                <div class="flex items-start justify-between gap-4 mb-4 md:mb-6">
+                  <h3 class="th-heading-font text-4xl md:text-6xl lg:text-7xl font-light tracking-[-0.03em] leading-[0.9] th-text-primary">
+                    {project.title}
+                  </h3>
+                  <span class="project-number text-5xl font-light leading-none th-heading-font md:text-7xl shrink-0">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <p class="max-w-2xl text-sm leading-relaxed th-body-text md:text-base th-text-secondary">
+                  {project.description}
+                </p>
+
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-block mt-4 md:mt-6 th-link-hover font-mono text-[10px] tracking-[0.2em] uppercase th-text-accent"
+                  >
+                    Visit Project &rarr;
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section id="s05" class="relative px-6 py-20 md:py-32 md:px-12">
+      <div class="absolute items-center hidden lg:flex left-6 top-20">
+        <span class="th-rotated-label font-mono text-[10px] tracking-[0.4em] uppercase th-text-muted">
+          Contact
+        </span>
+      </div>
+
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12 th-rule rule-animate md:mb-16"></div>
+
+        <div class="text-center reveal-element">
+          <span class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-accent block mb-6">Section 05</span>
+          <h2 class="th-heading-font text-5xl md:text-7xl lg:text-8xl italic font-light tracking-[-0.03em] leading-[0.9] th-text-primary mb-8 md:mb-12">
+            Get in Touch
+          </h2>
+
+          <a
+            href={`mailto:${personal.email}`}
+            class="th-link-hover th-heading-font text-2xl md:text-4xl font-light tracking-[-0.02em] th-text-primary"
+          >
+            {personal.email}
+          </a>
+
+          <div class="flex flex-wrap items-center justify-center gap-6 mt-8 md:mt-12 md:gap-8">
+            {socials.map((social) => (
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="th-link-hover font-mono text-[10px] tracking-[0.2em] uppercase th-text-muted transition-colors duration-300"
+              >
+                {social.name}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-12 th-rule rule-animate md:mt-16"></div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER — COLOPHON ========== -->
+    <footer class="px-6 py-10 md:py-14 md:px-12">
+      <div class="max-w-[1400px] mx-auto text-center">
+        <p class="font-mono text-[10px] tracking-[0.3em] uppercase th-text-muted">
+          &copy; 2026 &middot; {personal.name}
+        </p>
+        <p class="font-mono text-[9px] tracking-[0.25em] uppercase th-text-muted opacity-50 mt-2">
+          Designed &amp; Built by Hand
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scroll Observer Script -->
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Reveal elements on scroll
+        const revealElements = document.querySelectorAll('.reveal-element');
+        const ruleElements = document.querySelectorAll('.rule-animate');
+
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px 0px -60px 0px',
+          threshold: 0.1,
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+
+        const ruleObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('rule-visible');
+              ruleObserver.unobserve(entry.target);
+            }
+          });
+        }, { root: null, rootMargin: '0px 0px -40px 0px', threshold: 0.1 });
+
+        ruleElements.forEach((el) => ruleObserver.observe(el));
+
+        // Scroll spy for nav section links
+        const navLinks = document.querySelectorAll('.nav-section-link');
+        const sections = document.querySelectorAll('[id^="s0"]');
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const id = entry.target.id;
+            const link = document.querySelector(`.nav-section-link[data-section="${id}"]`);
+            if (link) {
+              if (entry.isIntersecting) {
+                navLinks.forEach((l) => l.classList.remove('active'));
+                link.classList.add('active');
+              }
+            }
+          });
+        }, { root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+
+        sections.forEach((s) => sectionObserver.observe(s));
+
+        // Project number scroll illumination
+        const projectNumbers = document.querySelectorAll('.project-number');
+        const projectObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.querySelector('.project-number')?.classList.add('illuminated');
+            } else {
+              entry.target.querySelector('.project-number')?.classList.remove('illuminated');
+            }
+          });
+        }, { root: null, rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+
+        document.querySelectorAll('#s04 article').forEach((article) => {
+          projectObserver.observe(article);
+        });
+
+        // Nav section label on hover
+        const navLabelLeft = document.querySelector('.nav-label');
+        const navLabelRight = document.querySelector('.nav-label-right');
+        const allNavLinks = document.querySelectorAll('.nav-section-link');
+        allNavLinks.forEach((link) => {
+          link.addEventListener('mouseenter', () => {
+            const label = link.getAttribute('data-label');
+            if (navLabelLeft && navLabelRight) {
+              navLabelLeft.textContent = label;
+              navLabelRight.textContent = label;
+              navLabelLeft.style.opacity = '1';
+              navLabelLeft.style.transform = 'translateX(0)';
+              navLabelRight.style.opacity = '1';
+              navLabelRight.style.transform = 'translateX(0)';
+            }
+          });
+          link.addEventListener('mouseleave', () => {
+            if (navLabelLeft && navLabelRight) {
+              navLabelLeft.style.opacity = '0';
+              navLabelLeft.style.transform = 'translateX(4px)';
+              navLabelRight.style.opacity = '0';
+              navLabelRight.style.transform = 'translateX(-4px)';
+            }
+          });
+        });
+
+        // Skill specimen hover color
+        const specWords = document.querySelectorAll('.th-specimen-word');
+        specWords.forEach((word) => {
+          word.addEventListener('mouseenter', () => {
+            word.style.color = 'var(--th-accent)';
+          });
+          word.addEventListener('mouseleave', () => {
+            word.style.color = '';
+          });
+        });
+
+        // Quote reveal circle mask
+        const wrapper = document.querySelector('.quote-reveal-wrapper');
+        const inner = document.querySelector('.quote-reveal-inner');
+        const hidden = document.querySelector('.quote-reveal-hidden');
+        const ring = document.querySelector('.quote-reveal-ring');
+        if (wrapper && inner && hidden && ring) {
+          let radius = 0;
+          let targetRadius = 0;
+          let wmx = 0, wmy = 0; // mouse relative to wrapper (for ring)
+          let imx = 0, imy = 0; // mouse relative to inner (for clip-path)
+          let raf = null;
+
+          function updateMask() {
+            radius += (targetRadius - radius) * 0.15;
+            if (Math.abs(radius - targetRadius) < 0.5) radius = targetRadius;
+            hidden.style.clipPath = `circle(${radius}px at ${imx}px ${imy}px)`;
+            ring.style.left = wmx + 'px';
+            ring.style.top = wmy + 'px';
+            if (Math.abs(radius - targetRadius) > 0.5) {
+              raf = requestAnimationFrame(updateMask);
+            } else {
+              raf = null;
+            }
+          }
+
+          wrapper.addEventListener('mousemove', (e) => {
+            const wRect = wrapper.getBoundingClientRect();
+            const iRect = inner.getBoundingClientRect();
+            wmx = e.clientX - wRect.left;
+            wmy = e.clientY - wRect.top;
+            imx = e.clientX - iRect.left;
+            imy = e.clientY - iRect.top;
+            targetRadius = 50;
+            ring.classList.add('visible');
+            if (!raf) raf = requestAnimationFrame(updateMask);
+          });
+
+          wrapper.addEventListener('mouseleave', () => {
+            targetRadius = 0;
+            ring.classList.remove('visible');
+            if (!raf) raf = requestAnimationFrame(updateMask);
+          });
+        }
+
+        // Title cycle animation
+        const titles = [
+          'Full Stack Developer',
+          'Code Artisan',
+          'AI Whisperer',
+          'Prompt Engineer (the real kind)',
+          'Bug Whisperer',
+          'Claude Code abuser',
+          'Human-AI Hybrid',
+          'Friday deployer',
+          'Chief Overthinking Officer',
+          'Full Stack Developer', // loops back
+        ];
+        const trigger = document.querySelector('.title-cycle-trigger');
+        const titleInner = document.querySelector('.title-cycle-inner');
+        if (trigger && titleInner) {
+          let idx = 0;
+          let cycling = false;
+
+          trigger.addEventListener('click', () => {
+            if (cycling) return;
+            cycling = true;
+            idx = (idx + 1) % titles.length;
+            const next = titles[idx];
+
+            // Scramble out current text
+            const current = titleInner.textContent;
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+            let frame = 0;
+            const maxFrames = 12;
+
+            // Phase 1: scramble current text
+            const scrambleOut = setInterval(() => {
+              frame++;
+              let scrambled = '';
+              for (let i = 0; i < current.length; i++) {
+                if (current[i] === ' ') { scrambled += ' '; continue; }
+                scrambled += chars[Math.floor(Math.random() * chars.length)];
+              }
+              titleInner.textContent = scrambled;
+              titleInner.style.color = 'var(--th-accent)';
+              if (frame >= maxFrames) {
+                clearInterval(scrambleOut);
+                // Phase 2: scramble into new text
+                frame = 0;
+                const scrambleIn = setInterval(() => {
+                  frame++;
+                  let building = '';
+                  for (let i = 0; i < next.length; i++) {
+                    if (next[i] === ' ') { building += ' '; continue; }
+                    if (i < (frame / maxFrames) * next.length) {
+                      building += next[i];
+                    } else {
+                      building += chars[Math.floor(Math.random() * chars.length)];
+                    }
+                  }
+                  titleInner.textContent = building;
+                  if (frame >= maxFrames) {
+                    clearInterval(scrambleIn);
+                    titleInner.textContent = next;
+                    titleInner.style.color = '';
+                    cycling = false;
+                  }
+                }, 40);
+              }
+            }, 35);
+          });
+        }
+      });
+    </script>
+
+    <style is:global>
+      /* Custom Properties */
+      :root {
+        --th-bg: #f8f5f0;
+        --th-text: #1a1a1a;
+        --th-text-secondary: #4a4a4a;
+        --th-text-muted: #706e6c;
+        --th-accent: #b93e33;
+        --th-accent-subtle: #1a1a1a;
+        --th-rule: #d4d0ca;
+        --th-nav-bg: rgba(248, 245, 240, 0.92);
+      }
+
+      .dark {
+        --th-bg: #0d0d0d;
+        --th-text: #e8e4de;
+        --th-text-secondary: #a8a49e;
+        --th-text-muted: #7c7a77;
+        --th-accent: #d04c41;
+        --th-accent-subtle: #e8e4de;
+        --th-rule: #2a2826;
+        --th-nav-bg: rgba(13, 13, 13, 0.92);
+      }
+
+      /* Crazy mode theme variant */
+      .crazy-mode {
+        --th-bg: #1a0a0e;
+        --th-text: #ffe0d6;
+        --th-text-secondary: #ff9b85;
+        --th-text-muted: #c46a5a;
+        --th-accent: #ff3d2e;
+        --th-accent-subtle: #ffcfc4;
+        --th-rule: #4a1a1a;
+        --th-nav-bg: rgba(26, 10, 14, 0.92);
+      }
+
+      .crazy-mode .th-body {
+        background: linear-gradient(135deg, #1a0a0e 0%, #2d0a1a 30%, #1a0a20 60%, #0e0a1a 100%);
+        background-attachment: fixed;
+      }
+
+      .crazy-mode .th-hero-name {
+        background: linear-gradient(135deg, #ff3d2e, #ff6b4a, #ff2060, #ff3d2e);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: crazyGradient 4s ease infinite;
+      }
+
+      .crazy-mode .th-section-heading {
+        background: linear-gradient(90deg, #ff3d2e, #ff6b4a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .crazy-mode .th-rule {
+        background: linear-gradient(90deg, transparent, #ff3d2e, transparent) !important;
+      }
+
+      .crazy-mode .th-link-hover::after {
+        background: linear-gradient(90deg, #ff3d2e, #ff6b4a);
+      }
+
+      @keyframes crazyGradient {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      @keyframes crazyShake {
+        0%, 100% { transform: rotate(0deg); }
+        15% { transform: rotate(-8deg); }
+        30% { transform: rotate(8deg); }
+        45% { transform: rotate(-5deg); }
+        60% { transform: rotate(5deg); }
+        75% { transform: rotate(-2deg); }
+        90% { transform: rotate(2deg); }
+      }
+
+      /* Paper noise overlay */
+      .th-paper-noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0.028;
+        mix-blend-mode: multiply;
+      }
+
+      .dark .th-paper-noise {
+        opacity: 0.04;
+        mix-blend-mode: soft-light;
+      }
+
+      /* Base body */
+      .th-body {
+        background-color: var(--th-bg);
+        color: var(--th-text);
+        font-family: 'DM Sans', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Nav background */
+      .th-nav-bg {
+        background: var(--th-nav-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      /* Typography classes */
+      .th-heading-font {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+      }
+
+      .th-hero-name {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(64px, 14vw, 180px);
+        font-weight: 300;
+        text-transform: uppercase;
+        color: var(--th-text);
+      }
+
+      .th-section-heading {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(48px, 8vw, 120px);
+        font-weight: 300;
+        color: var(--th-text);
+      }
+
+      .th-heading-italic {
+        font-style: italic;
+        font-weight: 400;
+      }
+
+      .th-entry-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-weight: 500;
+        color: var(--th-text);
+      }
+
+      .th-body-text {
+        font-family: 'DM Sans', sans-serif;
+      }
+
+      .th-pullquote {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(32px, 6vw, 72px);
+        font-weight: 300;
+      }
+
+      .th-pullquote-mark {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(80px, 12vw, 160px);
+        font-weight: 300;
+        line-height: 0.5;
+      }
+
+      /* Color utility classes */
+      .th-text-primary { color: var(--th-text); }
+      .th-text-secondary { color: var(--th-text-secondary); }
+      .th-text-muted { color: var(--th-text-muted); }
+      .th-text-accent { color: var(--th-accent); }
+      .th-text-accent-subtle { color: var(--th-accent-subtle); }
+      .th-border-accent { border-color: var(--th-accent); }
+
+      /* Horizontal rules */
+      .th-rule {
+        height: 1px;
+        background-color: var(--th-rule);
+        width: 0%;
+        transition: none;
+      }
+
+      .th-rule.rule-visible {
+        animation: ruleExtend 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+
+      @keyframes ruleExtend {
+        from { width: 0%; }
+        to { width: 100%; }
+      }
+
+      /* Rotated labels */
+      .th-rotated-label {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        transform: rotate(180deg);
+        white-space: nowrap;
+      }
+
+      /* Link hover animation */
+      .th-link-hover {
+        position: relative;
+        display: inline-block;
+        text-decoration: none;
+      }
+
+      .th-link-hover::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background-color: var(--th-accent);
+        transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .th-link-hover:hover::after {
+        width: 100%;
+      }
+
+      /* Reveal animation */
+      .reveal-element {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                    transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      .reveal-element.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Type specimen layout */
+      .th-type-specimen {
+        line-height: 1.1;
+      }
+
+      .th-type-specimen .th-specimen-word {
+        transition: color 0.3s ease;
+      }
+
+      /* Selection */
+      ::selection {
+        background-color: var(--th-accent);
+        color: #fff;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--th-text-muted);
+        border-radius: 2px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--th-accent);
+      }
+
+      /* Small screen adjustments for rotated labels — they're hidden via lg: */
+
+      /* Stagger reveal children */
+      .reveal-element:nth-child(2) { transition-delay: 0.1s; }
+      .reveal-element:nth-child(3) { transition-delay: 0.2s; }
+      .reveal-element:nth-child(4) { transition-delay: 0.25s; }
+      .reveal-element:nth-child(5) { transition-delay: 0.3s; }
+      .reveal-element:nth-child(6) { transition-delay: 0.35s; }
+
+      /* Ensure mono font uses JetBrains Mono */
+      .font-mono {
+        font-family: 'JetBrains Mono', monospace !important;
+      }
+
+      /* Quote reveal hover effect */
+      .quote-reveal-wrapper {
+        position: relative;
+        cursor: default;
+        margin: -40px;
+        padding: 40px;
+      }
+
+      .quote-reveal-inner {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .quote-reveal-visible,
+      .quote-reveal-hidden {
+        margin: 0;
+      }
+
+      .quote-reveal-hidden {
+        position: absolute;
+        inset: 0;
+        padding-left: 24px; /* match pl-6 */
+        color: var(--th-accent);
+        background-color: var(--th-bg);
+        clip-path: circle(0px at 0px 0px);
+        transition: none;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Circle ring indicator */
+      .quote-reveal-ring {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 1.5px solid var(--th-accent);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 2;
+        transform: translate(-50%, -50%) scale(0.6);
+        transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 0 20px rgba(200, 69, 58, 0.15), inset 0 0 20px rgba(200, 69, 58, 0.05);
+      }
+
+      .quote-reveal-ring.visible {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      /* Project number scroll illumination */
+      .project-number {
+        color: var(--th-text-muted);
+        opacity: 0.2;
+        transition: color 0.6s ease, opacity 0.6s ease;
+      }
+
+      .project-number.illuminated {
+        color: var(--th-accent);
+        opacity: 0.45;
+      }
+
+      /* Scroll offset for fixed nav */
+      [id^="s0"] {
+        scroll-margin-top: 80px;
+      }
+
+      /* Nav section links */
+      .nav-section-link {
+        position: relative;
+        text-decoration: none;
+      }
+
+      .nav-section-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 1px;
+        background-color: var(--th-accent);
+        transition: width 0.3s ease, left 0.3s ease;
+      }
+
+      .nav-section-link:hover,
+      .nav-section-link.active {
+        color: var(--th-accent);
+      }
+
+      .nav-section-link.active::after {
+        width: 100%;
+        left: 0;
+      }
+
+      .nav-section-link:hover::after {
+        width: 100%;
+        left: 0;
+      }
+
+      /* Country flag hover effect */
+      .flag-hover {
+        position: relative;
+        cursor: default;
+        transition: color 0.3s ease;
+      }
+
+      .flag-hover:hover {
+        color: var(--th-accent);
+      }
+
+      .flag-hover::after {
+        content: '';
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%) scale(0.5) translateY(4px);
+        width: 32px;
+        height: 32px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        opacity: 0;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .flag-hover:hover::after {
+        opacity: 1;
+        transform: translateX(-50%) scale(1) translateY(0);
+      }
+
+      .flag-hover[data-flag="FI"]::after {
+        background-image: url('https://flagsapi.com/FI/flat/64.png');
+      }
+
+      .flag-hover[data-flag="ES"]::after {
+        background-image: url('https://flagsapi.com/ES/flat/64.png');
+      }
+    </style>
+  </body>
+</html>

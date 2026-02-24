@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #0d0d0d; }
+    .letters { fill: #e8e4de; }
+    .accent { fill: #c8453a; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #f8f5f0; }
+      .letters { fill: #1a1a1a; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="8"/>
+  <text class="letters" font-family="Georgia, serif" font-weight="400" font-style="italic" font-size="30" text-anchor="middle" x="32" y="40" letter-spacing="-2">jfm</text>
+  <rect class="accent" x="14" y="50" width="36" height="1.5" rx="0.75"/>
+</svg>
