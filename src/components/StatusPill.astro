@@ -1,0 +1,17 @@
+---
+import type { Project } from "../data/portfolio";
+
+interface Props {
+  status: Project["status"];
+}
+const isLive = Astro.props.status === "live";
+---
+
+<span
+  class:list={[
+    "shrink-0 rounded-sm border px-2 py-0.5 text-xs font-bold",
+    isLive ? "border-accent bg-accent text-on-accent" : "border-line text-dim",
+  ]}
+>
+  {isLive ? "Live" : "Demo"}
+</span>
