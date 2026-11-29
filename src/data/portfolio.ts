@@ -131,6 +131,63 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "bulkamancer",
+    title: "Bulkamancer",
+    tagline: "3D figure library",
+    description:
+      "Monthly 3D figure releases for subscribers from Patreon, Boosty, MyMiniFactory and Cults3D, all in one library, with an admin panel and a Discord-run painting contest.",
+    status: "live",
+    url: "https://bulkamancer.com",
+    colors: ["#8cff1a", "#14200b", "#ff1a8c"],
+  },
+  {
+    slug: "detail-apex",
+    title: "Detail Apex",
+    tagline: "Car detailing landing page",
+    description: "Landing page for a car detailing company from Kuopio.",
+    status: "live",
+    colors: ["#e8e8e8", "#101010", "#ff3b1a"],
+  },
+  {
+    slug: "el-barril",
+    title: "El Barril",
+    tagline: "Tapas bar website",
+    description:
+      "Website for a Spanish tapas and wine bar in Kuopio, in Finnish, English and Spanish, built for local search.",
+    status: "live",
+    url: "https://elbarril.fi",
+    colors: ["#b3261e", "#2a0b05", "#e8b04a"],
+  },
+  {
+    slug: "valannia",
+    title: "Valannia",
+    tagline: "Web game platform",
+    description:
+      "Web app and infrastructure for an online strategy game: I designed and built the app, led the team and set up a CI/CD pipeline that ships several times a day.",
+    status: "live",
+    colors: ["#4a1aff", "#0b0b2a", "#ffd51a"],
+  },
+  {
+    slug: "avaworld",
+    title: "Avaworld",
+    tagline: "Albion Online companion",
+    description:
+      "Windows second-screen companion for Albion Online: when you enter an Avalonian Road, it shows that road's map, exits, chests and resources within about a second.",
+    status: "live",
+    url: "https://github.com/jonathanfernandezfm/avaworld-releases/releases/latest",
+    colors: ["#1ab2ff", "#0b1a2a", "#ffb31a"],
+  },
+  {
+    slug: "merge",
+    title: "Merge",
+    tagline: "My own T3 fork",
+    description:
+      "Desktop, web and mobile app to run the coding agents I already pay for, from a written spec to a ready-to-review pull request.",
+    status: "live",
+    url: "https://github.com/jonathanfernandezfm/merge",
+    colors: ["#ff1a5e", "#1a0b14", "#1affd5"],
+  },
+  {
     slug: "pledgy",
     title: "Pledgy",
     tagline: "Patreon content delivery",
@@ -141,8 +198,8 @@ export const projects: Project[] = [
     colors: ["#ff7a1a", "#7a1aff", "#1a9fff"],
   },
   {
-    slug: "s3client",
-    title: "S3Client",
+    slug: "s3dock",
+    title: "S3Dock",
     tagline: "Drive-like S3 client",
     description:
       "A Google Drive-like interface for any S3-compatible storage: browse buckets, upload, download and organise files.",
