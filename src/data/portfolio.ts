@@ -151,6 +151,7 @@ export const projects: Project[] = [
     status: "live",
     url: "https://bulkamancer.com",
     colors: ["#8cff1a", "#14200b", "#ff1a8c"],
+    media: { type: "video", src: "/media/projects/bulkamancer.mp4", poster: "/media/projects/bulkamancer.jpg" },
     details: [
       "Entitlement engine that decides what each subscriber can download",
       "Painting contest run end to end by a Discord bot",
