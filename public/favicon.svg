@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .bg { fill: #002f6c; }
-    .mark { stroke: #ffffff; }
+    .bg { fill: #f6f7f9; }
+    .letters { fill: #002f6c; }
+    .accent { fill: #002f6c; }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #15171c; }
-      .mark { stroke: #f2cf5b; }
+      .letters { fill: #eeede8; }
+      .accent { fill: #f2cf5b; }
     }
   </style>
-  <rect class="bg" width="64" height="64" rx="14"/>
-  <path class="mark" d="M26 16V38a7 7 0 0 1-14 0M33 47V17l9.5 15L52 17v30" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="bg" width="64" height="64" rx="8"/>
+  <text class="letters" font-family="Georgia, serif" font-weight="400" font-style="italic" font-size="30" text-anchor="middle" x="32" y="40" letter-spacing="-2">jfm</text>
+  <rect class="accent" x="14" y="50" width="36" height="2" rx="1"/>
 </svg>
