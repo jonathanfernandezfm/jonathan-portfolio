@@ -227,6 +227,7 @@ export const projects: Project[] = [
     status: "live",
     url: "https://pledgy.app",
     colors: ["#ff7a1a", "#7a1aff", "#1a9fff"],
+    media: { type: "video", src: "/media/projects/pledgy.mp4", poster: "/media/projects/pledgy.jpg" },
   },
   {
     slug: "s3dock",
