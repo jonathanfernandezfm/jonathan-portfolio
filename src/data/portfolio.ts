@@ -216,15 +216,6 @@ export const projects: Project[] = [
     colors: ["#c9a24a", "#3a2a05", "#c9a24a"],
   },
   {
-    slug: "plenion",
-    title: "Plenion",
-    tagline: "Cloud SaaS platform",
-    description:
-      "SaaS platform that brings Microsoft and Google cloud features into Plenion systems, with a customer web portal.",
-    status: "offline",
-    colors: ["#1a6bff", "#0b1a3a", "#4dd2ff"],
-  },
-  {
     slug: "bedroom-radio",
     title: "Bedroom Radio",
     tagline: "Music for emerging artists",
