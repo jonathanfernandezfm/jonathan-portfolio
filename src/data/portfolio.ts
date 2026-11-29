@@ -180,6 +180,11 @@ export const projects: Project[] = [
     status: "live",
     url: "https://elbarril.fi",
     colors: ["#b3261e", "#2a0b05", "#e8b04a"],
+    media: {
+      type: "video",
+      src: "/media/projects/elbarril.mp4",
+      poster: "/media/projects/elbarril.jpg",
+    },
   },
   {
     slug: "valannia",
@@ -189,6 +194,7 @@ export const projects: Project[] = [
       "Web app and infrastructure for an online strategy game: I designed and built the app, led the team and set up a CI/CD pipeline that ships several times a day.",
     status: "live",
     colors: ["#4a1aff", "#0b0b2a", "#ffd51a"],
+    media: { type: "video", src: "/media/projects/valannia.mp4", poster: "/media/projects/valannia.jpg" },
     details: [
       "Led the team building the web app and an internal SDK",
       "Releases went from about an hour to 5–10 minutes",
@@ -222,14 +228,18 @@ export const projects: Project[] = [
     details: ["Agents plan, code and check the work along the way", "I use it every day to build my own projects"],
   },
   {
-    slug: "pledgy",
-    title: "Pledgy",
-    tagline: "Patreon content delivery",
-    description:
-      "Lets creators deliver digital content to their patrons automatically, based on their Patreon subscription tier.",
-    status: "offline",
-    colors: ["#ff7a1a", "#7a1aff", "#1a9fff"],
-    media: { type: "video", src: "/media/projects/pledgy.mp4", poster: "/media/projects/pledgy.jpg" },
+    slug: "amai-takahashi",
+    title: "Amai Takahashi",
+    tagline: "3D sculptor portfolio",
+    description: "Portfolio for a 3D digital sculptor, showcasing designs made for 3D printing.",
+    status: "live",
+    url: "https://amaitakahashi.com",
+    colors: ["#b38cff", "#1b1640", "#ff8cd9"],
+    media: {
+      type: "video",
+      src: "/media/projects/amai-takahashi.mp4",
+      poster: "/media/projects/amai-takahashi.jpg",
+    },
   },
   {
     slug: "s3dock",
@@ -245,6 +255,16 @@ export const projects: Project[] = [
       src: "/media/projects/s3dock.mp4",
       poster: "/media/projects/s3dock.jpg",
     },
+  },
+  {
+    slug: "pledgy",
+    title: "Pledgy",
+    tagline: "Patreon content delivery",
+    description:
+      "Lets creators deliver digital content to their patrons automatically, based on their Patreon subscription tier.",
+    status: "offline",
+    colors: ["#ff7a1a", "#7a1aff", "#1a9fff"],
+    media: { type: "video", src: "/media/projects/pledgy.mp4", poster: "/media/projects/pledgy.jpg" },
   },
   {
     slug: "bastet",
@@ -270,20 +290,6 @@ export const projects: Project[] = [
       type: "video",
       src: "/media/projects/bedroom-radio.mp4",
       poster: "/media/projects/bedroom-radio.jpg",
-    },
-  },
-  {
-    slug: "amai-takahashi",
-    title: "Amai Takahashi",
-    tagline: "3D sculptor portfolio",
-    description: "Portfolio for a 3D digital sculptor, showcasing designs made for 3D printing.",
-    status: "live",
-    url: "https://amaitakahashi.com",
-    colors: ["#b38cff", "#1b1640", "#ff8cd9"],
-    media: {
-      type: "video",
-      src: "/media/projects/amai-takahashi.mp4",
-      poster: "/media/projects/amai-takahashi.jpg",
     },
   },
   {
