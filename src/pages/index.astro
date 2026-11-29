@@ -20,19 +20,19 @@ const stats = [
     <main id="content" class="px-6 pt-16 pb-28 md:px-12 lg:h-screen lg:overflow-y-auto lg:px-[clamp(2rem,4vw,5rem)] lg:pb-16">
       <div class="max-w-3xl">
         <section id="home" data-section class="mb-28 scroll-mt-10 lg:pt-[12vh]">
-          <h1 class="font-display text-[clamp(4rem,9vw,8.5rem)] leading-[0.88] font-black uppercase">
-            {personal.firstName}<br /><span class="text-accent">{personal.lastName}</span>
+          <h1 class="font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] font-extrabold tracking-tight">
+            {personal.firstName}<br />{personal.lastName}
           </h1>
-          <p class="mt-4 mb-5 font-display text-xl font-extrabold tracking-[0.12em] text-dim uppercase md:text-2xl">
+          <p class="mt-5 mb-4 text-lg font-bold text-accent md:text-xl">
             {personal.role} based in {personal.location}
           </p>
           <p class="max-w-xl text-lg leading-relaxed text-body">{personal.pitch}</p>
           <dl class="mt-8 grid max-w-xl grid-cols-3 gap-3">
             {
               stats.map((s) => (
-                <div class="rounded-md border border-white/10 bg-white/[0.04] px-4 py-3">
-                  <dd class="font-display text-4xl leading-none font-black text-accent">{s.value}</dd>
-                  <dt class="mt-1 text-[0.7rem] tracking-[0.15em] text-dim uppercase">{s.label}</dt>
+                <div class="rounded-md border border-line bg-surface px-4 py-3">
+                  <dd class="font-display text-4xl leading-none font-extrabold text-ink">{s.value}</dd>
+                  <dt class="mt-1 text-sm text-dim">{s.label}</dt>
                 </div>
               ))
             }
@@ -45,7 +45,7 @@ const stats = [
             {about.paragraphs.map((p) => <p>{p}</p>)}
           </div>
           <h3 class="mt-12 mb-2 font-display text-2xl font-extrabold">Where I've worked</h3>
-          <ol class="max-w-2xl divide-y divide-white/10 border-y border-white/10">
+          <ol class="max-w-2xl divide-y divide-line border-y border-line">
             {
               about.career.map((c) => (
                 <li class="py-5">
@@ -105,7 +105,7 @@ const stats = [
           <p class="max-w-xl text-lg text-body">Have a project in mind, or just want to talk about tools and agents? Send me an email.</p>
           <a
             href={`mailto:${personal.email}`}
-            class="mt-6 inline-block rounded bg-accent px-6 py-3 font-display text-xl font-black tracking-wide text-[#111] uppercase shadow-[0_0_24px_rgb(255_122_26/0.35)] transition hover:shadow-[0_0_36px_rgb(255_122_26/0.6)]"
+            class="mt-6 inline-block rounded bg-accent px-6 py-3 text-lg font-bold text-on-accent transition hover:bg-accent-soft"
           >
             Email me
           </a>
@@ -117,7 +117,7 @@ const stats = [
                     href={s.url}
                     target="_blank"
                     rel="noopener"
-                    class="font-display text-base font-extrabold tracking-[0.15em] text-dim uppercase hover:text-ink"
+                    class="font-semibold text-dim underline-offset-4 hover:text-ink hover:underline"
                   >
                     {s.name}
                   </a>
