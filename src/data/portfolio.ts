@@ -24,10 +24,10 @@ export const about = {
   career: [
     {
       company: "Matrix42",
-      role: "Senior full-stack engineer",
+      role: "Senior full-stack & AI-native engineer",
       period: "2022 – now",
       current: true,
-      text: "I led the frontend work on a big redesign of the product UI: a component-based TypeScript single-page app, from the architecture and shared component library to production. I worked with the design team on the specs and checked the result with usage data and customer feedback. I also maintain and extend core backend and frontend systems as more customers come in.",
+      text: "I was one of the main developers on a big redesign of the product UI, a component-based TypeScript single-page app, from the architecture to production. Today I'm one of the people who know that UI best, and the person the team comes to with questions about it. I worked with the design team on the specs and checked the result with usage data and customer feedback. I also maintain and extend core backend and frontend systems as more customers come in.",
     },
     {
       company: "Valannia",
@@ -38,7 +38,7 @@ export const about = {
     },
     {
       company: "Freelance",
-      role: "Full-stack consultant",
+      role: "Full-stack & AI-native consultant",
       period: "2024 – now",
       current: true,
       text: "Five production projects so far: websites, landing pages and online stores. I work directly with the client, agree on the scope together and ship without a project manager in between. Most of them came back for more work.",
