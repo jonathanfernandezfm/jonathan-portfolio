@@ -111,22 +111,25 @@ body {
   transform-origin: left;
   transition: transform 0.35s 0.08s;
 }
+/* Three thin speed stripes, skewed to match the slab's diagonal edge */
 .menu-stripes {
   position: absolute;
-  left: -2.5rem;
+  left: -2.15rem;
   top: 0.15rem;
   bottom: 0.15rem;
-  width: 1.6rem;
+  width: 1.1rem;
   z-index: -1;
-  background: repeating-linear-gradient(115deg, var(--color-accent) 0 4px, transparent 4px 9px);
-  clip-path: polygon(
-    var(--menu-slant) 0,
-    100% 0,
-    calc(100% - var(--menu-slant)) 100%,
-    0 100%
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent) 35%, transparent) 0 3px,
+    transparent 3px 7px,
+    color-mix(in srgb, var(--color-accent) 65%, transparent) 7px 10px,
+    transparent 10px 14px,
+    var(--color-accent) 14px 17px,
+    transparent 17px
   );
   opacity: 0;
-  transform: translateX(-1rem);
+  transform: translateX(-1rem) skewX(-22deg);
   transition:
     opacity 0.3s,
     transform 0.3s;
@@ -145,7 +148,7 @@ body {
 }
 .menu-item[aria-current="true"] .menu-stripes {
   opacity: 1;
-  transform: none;
+  transform: skewX(-22deg);
 }
 .menu-item[aria-current="true"] .keycap {
   color: var(--color-accent);
