@@ -4,14 +4,14 @@ export const personal = {
   name: "Jonathan Fernández Mertanen",
   firstName: "Jonathan",
   lastName: "F. Mertanen",
-  role: "Product engineer",
+  role: "AI-native product engineer",
   employer: "Matrix42",
   email: "jonathanfernandezfm@gmail.com",
   pitch: "I build web products from the first idea to production, and lately the AI tooling that helps me build them faster.",
   yearsShipping: "7+",
-  seoTitle: "Jonathan F. Mertanen — Product engineer",
+  seoTitle: "Jonathan F. Mertanen — AI-native product engineer",
   seoDescription:
-    "Jonathan F. Mertanen, product engineer. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
+    "Jonathan F. Mertanen, AI-native product engineer. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
 };
 
 export const about = {
