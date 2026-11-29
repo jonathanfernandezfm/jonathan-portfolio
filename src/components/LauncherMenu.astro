@@ -2,7 +2,7 @@
 import { sections } from "../data/portfolio";
 ---
 
-<!-- Desktop: fixed launcher column (40%) -->
+<!-- Desktop: fixed launcher column (30%) -->
 <nav
   aria-label="Sections"
   class="relative hidden h-screen flex-col justify-center gap-1 border-r border-white/5 bg-linear-to-r from-black/60 to-black/15 py-8 pl-[clamp(1.5rem,4vw,4.5rem)] lg:flex"
@@ -16,7 +16,7 @@ import { sections } from "../data/portfolio";
         aria-current={i === 0 ? "true" : "false"}
         class="menu-item group relative flex items-center justify-between gap-4 py-2 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-[#c9cce2] aria-[current=true]:pl-7 aria-[current=true]:text-white"
       >
-        <span class="font-display text-[clamp(2rem,3.6vw,3.75rem)] leading-none font-black whitespace-nowrap uppercase">
+        <span class="font-display text-[clamp(1.5rem,2.5vw,2.75rem)] leading-none font-black whitespace-nowrap uppercase">
           {s.label}
         </span>
         <span

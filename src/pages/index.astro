@@ -7,14 +7,14 @@ import ProjectDialog from "../components/ProjectDialog.astro";
 import { personal, about, abilities, projects, nowBuilding, socials } from "../data/portfolio";
 
 const stats = [
-  { value: personal.yearsShipping, label: "Years shipping" },
-  { value: String(projects.length), label: "Products built" },
-  { value: String(nowBuilding.length), label: "Active quests" },
+  { value: personal.yearsShipping, label: "Years building software" },
+  { value: String(projects.length), label: "Products shipped" },
+  { value: String(nowBuilding.length), label: "Projects in progress" },
 ];
 ---
 
 <BaseLayout>
-  <div class="lg:grid lg:h-screen lg:grid-cols-[40%_60%] lg:overflow-hidden">
+  <div class="lg:grid lg:h-screen lg:grid-cols-[30%_70%] lg:overflow-hidden">
     <LauncherMenu />
 
     <main id="content" class="px-6 pt-16 pb-28 md:px-12 lg:h-screen lg:overflow-y-auto lg:px-[clamp(2rem,4vw,5rem)] lg:pb-16">
@@ -24,7 +24,7 @@ const stats = [
             {personal.firstName}<br /><span class="text-accent">{personal.lastName}</span>
           </h1>
           <p class="mt-4 mb-5 font-display text-xl font-extrabold tracking-[0.12em] text-dim uppercase md:text-2xl">
-            {personal.role} · Software Engineer @ {personal.employer}
+            {personal.role} based in {personal.location}
           </p>
           <p class="max-w-xl text-lg leading-relaxed text-body">{personal.pitch}</p>
           <dl class="mt-8 grid max-w-xl grid-cols-3 gap-3">
@@ -40,39 +40,36 @@ const stats = [
         </section>
 
         <section id="who" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading eyebrow="Player profile" title="Who I am" />
-          <p class="max-w-xl text-lg leading-relaxed text-body">{about.text}</p>
-          <ul class="mt-6 max-w-xl divide-y divide-white/10 border-y border-white/10">
+          <SectionHeading title="Who I am" />
+          <div class="max-w-xl space-y-4 text-lg leading-relaxed text-body">
+            {about.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+          <h3 class="mt-12 mb-2 font-display text-2xl font-extrabold">Where I've worked</h3>
+          <ol class="max-w-2xl divide-y divide-white/10 border-y border-white/10">
             {
               about.career.map((c) => (
-                <li class="flex items-baseline justify-between gap-4 py-3">
-                  <span class="font-display text-2xl font-extrabold uppercase">{c.company}</span>
-                  <span class="text-right text-sm text-dim">
-                    {c.role}
-                    {c.current && <span class="ml-2 font-display font-extrabold tracking-[0.15em] text-accent">NOW</span>}
-                  </span>
+                <li class="py-5">
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <span class="font-display text-2xl font-extrabold">{c.company}</span>
+                    <span class="text-sm text-dim">{c.period}</span>
+                  </div>
+                  <p class="text-sm font-semibold text-ink">{c.role}</p>
+                  <p class="mt-2 leading-relaxed text-body">{c.text}</p>
                 </li>
               ))
             }
-          </ul>
+          </ol>
+          <p class="mt-5 text-sm text-dim">{about.education}</p>
         </section>
 
         <section id="do" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading eyebrow="Abilities" title="What I do" />
-          <div class="grid gap-3">
+          <SectionHeading title="What I do" />
+          <div class="grid max-w-2xl gap-6">
             {
               abilities.map((a) => (
-                <div class="grid grid-cols-[3rem_1fr] items-center gap-4 rounded-md border border-white/[0.07] bg-white/[0.04] p-4 transition-colors hover:border-accent hover:bg-accent/[0.07]">
-                  <span
-                    aria-hidden="true"
-                    class="grid size-12 place-items-center rounded-md border border-white/10 bg-[#1a1c2c] font-display text-xl font-black text-accent"
-                  >
-                    {a.key}
-                  </span>
-                  <div>
-                    <h3 class="font-display text-2xl font-extrabold uppercase">{a.title}</h3>
-                    <p class="text-dim">{a.text}</p>
-                  </div>
+                <div>
+                  <h3 class="font-display text-2xl font-extrabold">{a.title}</h3>
+                  <p class="mt-1 leading-relaxed text-body">{a.text}</p>
                 </div>
               ))
             }
@@ -80,29 +77,23 @@ const stats = [
         </section>
 
         <section id="built" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading eyebrow="Match history" title="What I've built" />
+          <SectionHeading title="What I've built" />
           <div class="grid gap-3 sm:grid-cols-2">
             {projects.map((p) => <ProjectCard project={p} />)}
           </div>
         </section>
 
         <section id="now" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading eyebrow="Active quests" title="Now building" />
-          <div class="grid gap-3">
+          <SectionHeading title="Now building" />
+          <div class="grid max-w-2xl gap-6">
             {
               nowBuilding.map((q) => (
-                <div class="rounded-lg border border-white/10 bg-white/[0.03] p-5">
-                  <div class="flex items-baseline justify-between gap-4">
-                    <h3 class="font-display text-2xl font-extrabold uppercase">{q.title}</h3>
-                    <span class="font-display text-sm font-extrabold tracking-[0.15em] text-accent uppercase">{q.label}</span>
+                <div>
+                  <div class="flex flex-wrap items-baseline gap-x-3">
+                    <h3 class="font-display text-2xl font-extrabold">{q.title}</h3>
+                    <span class="text-sm text-dim">{q.label}</span>
                   </div>
-                  <p class="mt-1 mb-4 text-body">{q.text}</p>
-                  <div class="h-1.5 overflow-hidden rounded-full bg-white/10" role="presentation">
-                    <div
-                      class="h-full bg-linear-to-r from-accent to-accent-soft shadow-[0_0_10px_var(--color-accent)]"
-                      style={`width: ${q.progress}%`}
-                    />
-                  </div>
+                  <p class="mt-1 leading-relaxed text-body">{q.text}</p>
                 </div>
               ))
             }
@@ -110,13 +101,13 @@ const stats = [
         </section>
 
         <section id="contact" data-section class="min-h-[60vh] scroll-mt-10">
-          <SectionHeading eyebrow="Party up" title="Contact" />
-          <p class="max-w-xl text-lg text-body">Got something cool to build? Let's talk.</p>
+          <SectionHeading title="Contact" />
+          <p class="max-w-xl text-lg text-body">Have a project in mind, or just want to talk about tools and agents? Send me an email.</p>
           <a
             href={`mailto:${personal.email}`}
             class="mt-6 inline-block rounded bg-accent px-6 py-3 font-display text-xl font-black tracking-wide text-[#111] uppercase shadow-[0_0_24px_rgb(255_122_26/0.35)] transition hover:shadow-[0_0_36px_rgb(255_122_26/0.6)]"
           >
-            Send invite
+            Email me
           </a>
           <ul class="mt-6 flex flex-wrap gap-5">
             {
@@ -147,33 +138,70 @@ const stats = [
   const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-section-link]")];
   const desktop = window.matchMedia("(min-width: 64rem)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const main = document.getElementById("content") as HTMLElement;
   let currentIndex = 0;
+  let activeId = sections[0]?.id ?? "";
 
   function setActive(id: string) {
     currentIndex = sections.findIndex((s) => s.id === id);
+    if (id === activeId) return;
+    activeId = id;
     for (const link of links) {
       link.setAttribute("aria-current", String(link.dataset.sectionLink === id));
     }
   }
 
+  // While a menu jump is scrolling, the menu keeps the chosen section.
+  // The lock is released once scrolling has stopped for a moment.
+  let navigating = false;
+  let unlockTimer: number | undefined;
+
+  function scheduleUnlock() {
+    window.clearTimeout(unlockTimer);
+    unlockTimer = window.setTimeout(() => (navigating = false), 150);
+  }
+
   function goTo(index: number) {
     const section = sections[index];
     if (!section) return;
+    navigating = true;
+    setActive(section.id);
+    scheduleUnlock();
     section.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", `#${section.id}`);
-    setActive(section.id);
   }
 
-  // Highlight the section crossing the middle of the viewport.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActive(entry.target.id);
-      }
-    },
-    { rootMargin: "-45% 0px -50% 0px" },
-  );
-  sections.forEach((s) => observer.observe(s));
+  // Manual scrolling: the active section is the last one whose top has passed
+  // a line at 30% of the viewport. At the very bottom, the last section wins,
+  // so short final sections can still be selected.
+  function sectionFromScroll() {
+    const atBottom = desktop.matches
+      ? main.scrollTop + main.clientHeight >= main.scrollHeight - 2
+      : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atBottom) return sections[sections.length - 1];
+    const line = window.innerHeight * 0.3;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+    return current;
+  }
+
+  let frame = 0;
+  function onScroll() {
+    if (navigating) {
+      scheduleUnlock();
+      return;
+    }
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const section = sectionFromScroll();
+      if (section) setActive(section.id);
+    });
+  }
+  main.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
 
   for (const link of links) {
     link.addEventListener("click", (event) => {

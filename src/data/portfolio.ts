@@ -8,38 +8,65 @@ export const personal = {
   employer: "Matrix42",
   location: "Kuopio, Finland",
   email: "jonathanfernandezfm@gmail.com",
-  pitch: "I build products people actually use, and the AI-powered factory that helps me build them.",
-  yearsShipping: "6+",
+  pitch: "I build web products from the first idea to production, and lately the AI tooling that helps me build them faster.",
+  yearsShipping: "7+",
   seoTitle: "Jonathan F. Mertanen — Product engineer",
   seoDescription:
-    "Jonathan F. Mertanen, product engineer in Kuopio, Finland. Building products, AI agent tooling and a personal software factory.",
+    "Jonathan F. Mertanen, product engineer in Kuopio, Finland. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
 };
 
 export const about = {
-  text: "Spanish engineer living in Finland. Gamer, motorbike rider, and someone who can't stop tweaking a UI until it feels right.",
-  career: [
-    { company: "Matrix42", role: "Software Engineer", current: true },
-    { company: "Valannia", role: "Team Lead & Head of DevOps", current: true },
-    { company: "The Cloud Gate", role: "Full Stack Developer", current: false },
+  paragraphs: [
+    "I'm a Spanish software engineer living in Kuopio, Finland. I've been building web products for over seven years: mostly TypeScript and React on the frontend, Node.js and SQL on the backend, and the cloud and CI/CD setup needed to ship it.",
+    "What I enjoy most is owning a problem from start to finish. Understand what people actually need, build it, put it in production, and then check whether it really helped. I'm happy working without much process around me.",
+    "Outside work I play video games, ride my motorbike, and keep tweaking UIs until they feel right.",
   ],
+  career: [
+    {
+      company: "Matrix42",
+      role: "Senior full-stack engineer",
+      period: "2022 – now",
+      current: true,
+      text: "I led the TypeScript and React work on a big redesign of the product UI, from the component architecture to production. I worked with the design team on the specs and checked the result with usage data and customer feedback. I also maintain and extend core backend and frontend systems as more customers come in.",
+    },
+    {
+      company: "Valannia",
+      role: "Team lead & head of infrastructure",
+      period: "2024 – now, side project",
+      current: true,
+      text: "I built the CI/CD pipeline from scratch: a release went from about an hour to 5–10 minutes, so we ship several times a day instead of once a week. I also designed and built the web app and lead the team working on it and on an internal SDK.",
+    },
+    {
+      company: "Freelance",
+      role: "Full-stack consultant",
+      period: "2024 – now",
+      current: true,
+      text: "Five production projects so far: websites, landing pages and online stores. I work directly with the client, agree on the scope together and ship without a project manager in between. Most of them came back for more work.",
+    },
+    {
+      company: "The Cloud Gate",
+      role: "Full-stack engineer, cloud integration",
+      period: "2019 – 2022",
+      current: false,
+      text: "I replaced a Belgian enterprise client's manual data processes with automated integrations across Google Cloud and Microsoft Azure. It worked well enough that it was later sold as a product add-on. I also built a self-service portal for their customers.",
+    },
+  ],
+  education: "Computer Science Engineering, University of Granada (2014 – 2020)",
 };
 
 /** "What I do": things that show how I work, not a list of skills. */
 export const abilities = [
   {
-    key: "Q",
     title: "Software factory",
-    text: "My own pipeline of AI agents that plan, code and review.",
+    text: "I'm building a set of AI agents that plan, write and review code with me. I use it on my own projects every day and improve it as I go.",
   },
   {
-    key: "E",
-    title: "Custom T3 fork",
-    text: "An agent harness tuned to how I work every day.",
+    title: "My own T3 fork",
+    text: "I forked T3, the app I use to run coding agents, and changed it to fit the way I actually work.",
   },
   {
-    key: "R",
     title: "Tool hunter",
-    text: "I try new tools early and keep only what earns its place.",
+    text: "I try every new tool that comes out and test it for real, to see if it works for me or is better than what's already out there.",
   },
 ];
 
@@ -132,19 +159,17 @@ export const projects: Project[] = [
   },
 ];
 
-/** "Now building": work in progress. Progress is a rough 0-100 feeling, not a metric. */
+/** "Now building": what I'm working on right now. */
 export const nowBuilding = [
   {
     title: "Software factory",
     label: "In progress",
-    text: "Agents that take a request from idea to reviewed pull request.",
-    progress: 60,
+    text: "Agents that take a request from the idea to a reviewed pull request. The goal is that I only step in where my judgement matters.",
   },
   {
     title: "T3 fork",
-    label: "Daily driver",
-    text: "My own harness for running and orchestrating coding agents.",
-    progress: 80,
+    label: "Using it daily",
+    text: "My own app for running and coordinating coding agents. Every week something changes based on what got in my way.",
   },
 ];
 
