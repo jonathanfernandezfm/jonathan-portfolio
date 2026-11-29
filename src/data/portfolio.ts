@@ -33,7 +33,7 @@ export const about = {
       role: "Team lead & head of infrastructure",
       period: "2024 – now, side project",
       current: true,
-      text: "I built the CI/CD pipeline from scratch: a release went from about an hour to 5–10 minutes, so we ship several times a day instead of once a week. I also designed and built the web app and lead the team working on it and on an internal SDK.",
+      text: "I built the CI/CD pipeline from scratch: a release went from about an hour to 5–10 minutes, so we ship several times a day instead of once a week. I also designed and built the web app and led the team working on it and on an internal SDK. These days my role has moved more towards consulting and DevOps: advising on technical decisions and keeping the infrastructure and delivery running smoothly.",
     },
     {
       company: "Freelance",
