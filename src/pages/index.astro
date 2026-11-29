@@ -72,6 +72,16 @@ const stats = [
                 <div>
                   <h3 class="font-display text-2xl font-extrabold">{a.title}</h3>
                   <p class="mt-1 leading-relaxed text-body">{a.text}</p>
+                  {a.link && (
+                    <a
+                      href={a.link.url}
+                      target="_blank"
+                      rel="noopener"
+                      class="mt-2 inline-block font-semibold text-accent underline-offset-4 hover:underline"
+                    >
+                      {a.link.label} ↗
+                    </a>
+                  )}
                 </div>
               ))
             }

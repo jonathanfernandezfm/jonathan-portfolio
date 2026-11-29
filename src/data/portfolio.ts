@@ -66,18 +66,33 @@ export const about = {
 };
 
 /** "What I do": things that show how I work, not a list of skills. */
-export const abilities = [
+export type Ability = {
+  title: string;
+  text: string;
+  link?: { label: string; url: string };
+};
+
+export const abilities: Ability[] = [
   {
     title: "Software factory",
     text: "I'm building a set of AI agents that plan, write and review code with me. I use it on my own projects every day and improve it as I go.",
   },
   {
     title: "My own T3 fork",
-    text: "I forked T3, the app I use to run coding agents, and changed it to fit the way I actually work.",
+    text: "Merge is my fork of T3, the app I use to run coding agents. It takes a task from a written spec to a ready-to-review pull request, with agents planning, coding and checking the work along the way.",
+    link: { label: "View on GitHub", url: "https://github.com/jonathanfernandezfm/merge" },
   },
   {
-    title: "Tool hunter",
-    text: "I try every new tool that comes out and test it for real, to see if it works for me or is better than what's already out there.",
+    title: "AI for business",
+    text: "I explore where AI actually pays off in a business: which processes it can take over, where it saves real time, and where it's just hype. Then I build the parts that make sense.",
+  },
+  {
+    title: "Products that make life easier",
+    text: "I build apps and systems that remove friction, whether that's streamlining how a business runs or making a product nicer for the people who use it.",
+  },
+  {
+    title: "Riding the AI wave",
+    text: "AI tooling changes every week, and I like being early. I put new models and tools to work on real projects, keep what earns its place and drop what doesn't.",
   },
 ];
 
