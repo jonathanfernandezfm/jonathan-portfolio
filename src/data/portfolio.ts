@@ -113,8 +113,6 @@ export type Project = {
   description: string;
   status: "live" | "offline";
   url?: string;
-  /** Shown in the large slot at the top of "What I've built". Only one project should set it. */
-  featured?: boolean;
   /** Fallback colors for the card when there is no media yet. */
   colors: [string, string, string];
   media?: ProjectMedia;
@@ -129,7 +127,6 @@ export const projects: Project[] = [
       "Lets creators deliver digital content to their patrons automatically, based on their Patreon subscription tier.",
     status: "live",
     url: "https://pledgy.app",
-    featured: true,
     colors: ["#ff7a1a", "#7a1aff", "#1a9fff"],
   },
   {

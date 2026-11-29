@@ -3,12 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import LauncherMenu from "../components/LauncherMenu.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import FeaturedProject from "../components/FeaturedProject.astro";
 import ProjectDialog from "../components/ProjectDialog.astro";
 import { personal, about, abilities, projects, nowBuilding, socials } from "../data/portfolio";
-
-const featured = projects.find((p) => p.featured);
-const otherProjects = projects.filter((p) => p !== featured);
 
 const stats = [
   { value: personal.yearsShipping, label: "Years building software" },
@@ -94,9 +90,8 @@ const stats = [
 
         <section id="built" data-section class="mb-28 scroll-mt-10">
           <SectionHeading title="What I've built" />
-          {featured && <FeaturedProject project={featured} />}
-          <div class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {otherProjects.map((p) => <ProjectCard project={p} />)}
+          <div class="space-y-4">
+            {projects.map((p, i) => <ProjectCard project={p} reverse={i % 2 === 1} />)}
           </div>
         </section>
 
