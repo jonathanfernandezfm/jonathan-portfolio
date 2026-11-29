@@ -111,25 +111,28 @@ body {
   transform-origin: left;
   transition: transform 0.35s 0.08s;
 }
-/* Three thin speed stripes, skewed to match the slab's diagonal edge */
+/* Three thin speed stripes. They use the same --menu-slant as the slab,
+   so both diagonals stay parallel at any item height. */
 .menu-stripes {
+  --s: var(--menu-slant);
   position: absolute;
-  left: -2.15rem;
+  left: calc(-1.25rem - 21px);
   top: 0.15rem;
   bottom: 0.15rem;
-  width: 1.1rem;
+  width: calc(var(--s) + 17px);
   z-index: -1;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--color-accent) 35%, transparent) 0 3px,
-    transparent 3px 7px,
-    color-mix(in srgb, var(--color-accent) 65%, transparent) 7px 10px,
-    transparent 10px 14px,
-    var(--color-accent) 14px 17px,
-    transparent 17px
+    color-mix(in srgb, var(--color-accent) 30%, transparent),
+    var(--color-accent)
+  );
+  clip-path: polygon(
+    var(--s) 0, calc(var(--s) + 3px) 0, 3px 100%, 0 100%, var(--s) 0,
+    calc(var(--s) + 7px) 0, calc(var(--s) + 10px) 0, 10px 100%, 7px 100%, calc(var(--s) + 7px) 0,
+    calc(var(--s) + 14px) 0, calc(var(--s) + 17px) 0, 17px 100%, 14px 100%, calc(var(--s) + 14px) 0
   );
   opacity: 0;
-  transform: translateX(-1rem) skewX(-22deg);
+  transform: translateX(-1rem);
   transition:
     opacity 0.3s,
     transform 0.3s;
@@ -148,7 +151,7 @@ body {
 }
 .menu-item[aria-current="true"] .menu-stripes {
   opacity: 1;
-  transform: skewX(-22deg);
+  transform: none;
 }
 .menu-item[aria-current="true"] .keycap {
   color: var(--color-accent);
