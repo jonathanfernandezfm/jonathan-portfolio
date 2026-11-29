@@ -197,6 +197,7 @@ export const projects: Project[] = [
     status: "live",
     url: "https://github.com/jonathanfernandezfm/avaworld-releases/releases/latest",
     colors: ["#1ab2ff", "#0b1a2a", "#ffb31a"],
+    media: { type: "video", src: "/media/projects/avaworld.mp4", poster: "/media/projects/avaworld.jpg" },
   },
   {
     slug: "merge",
