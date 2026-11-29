@@ -7,24 +7,28 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
+const hasVideo = project.media?.type === "video";
 ---
 
 <article
-  class="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:border-accent"
+  class="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-200 hover:border-accent"
 >
+  <!-- Mouse shortcut to the dialog. Keyboard and screen readers use "See details" below. -->
   <button
     type="button"
+    tabindex="-1"
+    aria-hidden="true"
     data-open-project={project.slug}
-    aria-label={`Open ${project.title} demo`}
-    class="relative aspect-video overflow-hidden border-b border-line focus-visible:outline-2 focus-visible:-outline-offset-2"
+    class="relative aspect-video cursor-pointer overflow-hidden border-b border-line"
   >
     <ProjectMedia project={project} mode="preview" />
-    <span
-      aria-hidden="true"
-      class="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/40 text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100"
-    >
-      ▶
-    </span>
+    {
+      hasVideo && (
+        <span class="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/40 text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+          ▶
+        </span>
+      )
+    }
   </button>
 
   <div class="flex flex-1 flex-col p-4">
@@ -32,10 +36,15 @@ const { project } = Astro.props;
       <h3 class="font-display text-xl leading-tight font-extrabold">{project.title}</h3>
       <StatusPill status={project.status} />
     </div>
-    <p class="mt-0.5 text-xs text-dim">{project.tagline}</p>
-    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-body">{project.description}</p>
-    <div class="mt-auto flex flex-wrap gap-4 pt-3 text-xs font-bold">
-      <button type="button" data-open-project={project.slug} class="text-ink underline-offset-4 hover:underline">
+    <p class="mt-0.5 text-sm text-dim">{project.tagline}</p>
+    <p class="mt-2 text-sm leading-relaxed text-body">{project.description}</p>
+    <div class="mt-auto flex flex-wrap gap-4 pt-3 text-sm font-bold">
+      <button
+        type="button"
+        data-open-project={project.slug}
+        aria-label={`See details of ${project.title}`}
+        class="cursor-pointer text-ink underline-offset-4 hover:underline"
+      >
         See details
       </button>
       {

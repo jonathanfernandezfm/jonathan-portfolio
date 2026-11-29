@@ -1,5 +1,5 @@
 ---
-import { sections } from "../data/portfolio";
+import { personal, sections } from "../data/portfolio";
 ---
 
 <!-- Desktop: fixed launcher column (30%) -->
@@ -7,14 +7,21 @@ import { sections } from "../data/portfolio";
   aria-label="Sections"
   class="relative hidden h-screen flex-col justify-center gap-1 border-r border-line bg-panel py-8 pl-[clamp(1.5rem,4vw,4.5rem)] lg:flex"
 >
+  <a
+    href="#home"
+    class="absolute top-6 left-[clamp(1.5rem,4vw,4.5rem)] font-display text-lg font-extrabold tracking-tight text-ink hover:text-accent"
+  >
+    {personal.firstName} {personal.lastName}
+  </a>
+
   {
     sections.map((s, i) => (
       <a
         href={`#${s.id}`}
         data-section-link={s.id}
         aria-keyshortcuts={String(i + 1)}
-        aria-current={i === 0 ? "true" : "false"}
-        class="menu-item group relative flex items-center justify-between gap-4 py-1 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-body aria-[current=true]:pl-8"
+        aria-current={i === 0 ? "location" : "false"}
+        class="menu-item group relative flex items-center justify-between gap-4 py-1 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-body aria-[current=location]:pl-8"
       >
         <span aria-hidden="true" class="menu-stripes" />
         <span class="menu-label text-[clamp(1.125rem,1.9vw,2rem)] leading-tight whitespace-nowrap">
@@ -34,7 +41,7 @@ import { sections } from "../data/portfolio";
     aria-hidden="true"
     class="absolute bottom-6 left-[clamp(1.5rem,4vw,4.5rem)] flex gap-5 text-sm text-dim"
   >
-    <span><kbd class="mr-1.5 rounded border border-line px-1.5 text-ink">1-6</kbd>Jump</span>
+    <span><kbd class="mr-1.5 rounded border border-line px-1.5 text-ink">1-{sections.length}</kbd>Jump</span>
     <span><kbd class="mr-1.5 rounded border border-line px-1.5 text-ink">↑↓</kbd>Navigate</span>
   </div>
 </nav>
@@ -42,15 +49,16 @@ import { sections } from "../data/portfolio";
 <!-- Mobile: bottom HUD bar -->
 <nav
   aria-label="Sections"
-  class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-line bg-bg/90 backdrop-blur-md lg:hidden"
+  class="fixed inset-x-0 bottom-0 z-40 grid border-t border-line bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+  style={`grid-template-columns: repeat(${sections.length}, minmax(0, 1fr))`}
 >
   {
     sections.map((s, i) => (
       <a
         href={`#${s.id}`}
         data-section-link={s.id}
-        aria-current={i === 0 ? "true" : "false"}
-        class="bar-item py-3 text-center font-display text-sm font-bold text-mute"
+        aria-current={i === 0 ? "location" : "false"}
+        class="bar-item relative isolate py-3 text-center font-display text-sm font-extrabold text-mute uppercase"
       >
         {s.short}
       </a>

@@ -6,7 +6,6 @@
 @theme {
   --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-game: "Saira", system-ui, sans-serif;
 
   --color-bg: #f6f7f9;
   --color-panel: #eceff4;
@@ -76,12 +75,10 @@ body {
   isolation: isolate;
 }
 .menu-label {
-  font-family: var(--font-game);
-  font-style: italic;
-  font-weight: 900;
-  font-stretch: 85%;
+  font-family: var(--font-display);
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 .menu-item::before {
   content: "";
@@ -140,20 +137,20 @@ body {
 .menu-item .keycap {
   transform: skewX(-12deg);
 }
-.menu-item[aria-current="true"] {
+.menu-item[aria-current="location"] {
   color: var(--color-on-accent);
 }
-.menu-item[aria-current="true"]::before {
+.menu-item[aria-current="location"]::before {
   clip-path: polygon(var(--menu-slant) 0, 100% 0, 100% 100%, 0 100%);
 }
-.menu-item[aria-current="true"]::after {
+.menu-item[aria-current="location"]::after {
   transform: skewX(-30deg) scaleX(1);
 }
-.menu-item[aria-current="true"] .menu-stripes {
+.menu-item[aria-current="location"] .menu-stripes {
   opacity: 1;
   transform: none;
 }
-.menu-item[aria-current="true"] .keycap {
+.menu-item[aria-current="location"] .keycap {
   color: var(--color-accent);
   background: var(--color-on-accent);
   border-color: var(--color-on-accent);
@@ -170,24 +167,22 @@ body {
   border-bottom-width: 1px;
 }
 
-/* Mobile bottom bar: active state */
-.bar-item[aria-current="true"] {
-  color: var(--color-accent);
+/* Mobile bottom bar: the active item gets the same slanted slab as the launcher */
+.bar-item::before {
+  content: "";
+  position: absolute;
+  inset: 0.375rem 0.125rem;
+  z-index: -1;
+  background: var(--color-accent);
+  clip-path: polygon(0.6rem 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-
-/* Project card fallback background, animated when there is no media */
-.card-fallback {
-  background-size: 300% 300%;
-  animation: pan 6s ease infinite;
+.bar-item[aria-current="location"] {
+  color: var(--color-on-accent);
 }
-@keyframes pan {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+.bar-item[aria-current="location"]::before {
+  opacity: 1;
 }
 
 dialog::backdrop {
@@ -203,4 +198,9 @@ dialog::backdrop {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Past jobs: hide the default disclosure marker (Safari needs the prefixed one) */
+.job > summary::-webkit-details-marker {
+  display: none;
 }

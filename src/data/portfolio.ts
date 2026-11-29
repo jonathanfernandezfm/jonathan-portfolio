@@ -67,6 +67,7 @@ export const about = {
       role: "Full-stack engineer, cloud integration",
       period: "2019 – 2022",
       current: false,
+      summary: "Cloud integrations for an enterprise client that were later sold as a product add-on.",
       text: [
         "I replaced a Belgian enterprise client's manual data processes with automated integrations across Google Cloud and Microsoft Azure. It worked well enough that it was later sold as a product add-on.",
         "I also built a self-service portal for their customers.",
@@ -80,18 +81,27 @@ export const about = {
 export type Ability = {
   title: string;
   text: string;
+  /** Short status for things I'm actively building, shown next to the title. */
+  label?: string;
   link?: { label: string; url: string };
 };
 
 export const abilities: Ability[] = [
   {
     title: "Software factory",
-    text: "I'm building a set of AI agents that plan, write and review code with me. I use it on my own projects every day and improve it as I go.",
+    label: "In progress",
+    text: "I'm building a set of AI agents that take a request from the idea to a reviewed pull request. I use it on my own projects every day, and the goal is that I only step in where my judgement matters.",
   },
   {
     title: "My own T3 fork",
+    label: "Using it daily",
     text: "Merge is my fork of T3, the app I use to run coding agents. It takes a task from a written spec to a ready-to-review pull request, with agents planning, coding and checking the work along the way.",
     link: { label: "View on GitHub", url: "https://github.com/jonathanfernandezfm/merge" },
+  },
+  {
+    title: "Agent fleet",
+    label: "Using it daily",
+    text: "My own personal agent fleet, deployed to every cloud VM I use for development, so the same setup is ready wherever I work.",
   },
   {
     title: "AI for business",
@@ -127,6 +137,8 @@ export type Project = {
   /** Fallback colors for the card when there is no media yet. */
   colors: [string, string, string];
   media?: ProjectMedia;
+  /** Extra facts shown only in the project dialog: role, stack, results. */
+  details?: string[];
 };
 
 export const projects: Project[] = [
@@ -139,6 +151,11 @@ export const projects: Project[] = [
     status: "live",
     url: "https://bulkamancer.com",
     colors: ["#8cff1a", "#14200b", "#ff1a8c"],
+    details: [
+      "Entitlement engine that decides what each subscriber can download",
+      "Painting contest run end to end by a Discord bot",
+      "Infrastructure on Cloudflare with staging, production and email",
+    ],
   },
   {
     slug: "detail-apex",
@@ -166,6 +183,10 @@ export const projects: Project[] = [
       "Web app and infrastructure for an online strategy game: I designed and built the app, led the team and set up a CI/CD pipeline that ships several times a day.",
     status: "live",
     colors: ["#4a1aff", "#0b0b2a", "#ffd51a"],
+    details: [
+      "Led the team building the web app and an internal SDK",
+      "Releases went from about an hour to 5–10 minutes",
+    ],
   },
   {
     slug: "avaworld",
@@ -186,6 +207,7 @@ export const projects: Project[] = [
     status: "live",
     url: "https://github.com/jonathanfernandezfm/merge",
     colors: ["#ff1a5e", "#1a0b14", "#1affd5"],
+    details: ["Agents plan, code and check the work along the way", "I use it every day to build my own projects"],
   },
   {
     slug: "pledgy",
@@ -244,35 +266,6 @@ export const projects: Project[] = [
   },
 ];
 
-/** "Now building": what I'm working on right now. */
-export const nowBuilding = [
-  {
-    title: "Matrix42",
-    label: "Main focus",
-    text: "Most of my work goes into the product of the company I'm with today: evolving its web UI and the core backend systems behind it as more customers come in.",
-  },
-  {
-    title: "Freelancing",
-    label: "Ongoing",
-    text: "I'm working with people on their websites and on the whole application system behind their business, so it runs better and takes less of their time.",
-  },
-  {
-    title: "Software factory",
-    label: "In progress",
-    text: "Agents that take a request from the idea to a reviewed pull request. The goal is that I only step in where my judgement matters.",
-  },
-  {
-    title: "T3 fork",
-    label: "Using it daily",
-    text: "My own app for running and coordinating coding agents. Every week something changes based on what got in my way.",
-  },
-  {
-    title: "Agent fleet",
-    label: "Using it daily",
-    text: "My own personal agent fleet, deployed to every cloud VM I use for development, so the same setup is ready wherever I work.",
-  },
-];
-
 export const socials = [
   { name: "GitHub", url: "https://github.com/jonathanfernandezfm" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/jonathanfernandezfm/" },
@@ -285,6 +278,5 @@ export const sections = [
   { id: "who", label: "Who I am", short: "Me" },
   { id: "do", label: "What I do", short: "Do" },
   { id: "built", label: "What I've built", short: "Built" },
-  { id: "now", label: "Now building", short: "Now" },
   { id: "contact", label: "Contact", short: "Contact" },
 ] as const;

@@ -4,7 +4,7 @@ import LauncherMenu from "../components/LauncherMenu.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectDialog from "../components/ProjectDialog.astro";
-import { personal, about, abilities, projects, nowBuilding, socials } from "../data/portfolio";
+import { personal, about, abilities, projects, socials } from "../data/portfolio";
 
 // Recomputed on every build, so the number never goes stale.
 const yearsBuilding = new Date().getFullYear() - personal.buildingSince;
@@ -13,8 +13,8 @@ const githubUrl = socials.find((s) => s.name === "GitHub")?.url;
 
 const status = [
   { strong: `${yearsBuilding}+ years`, rest: `building software, since ${personal.buildingSince}` },
-  { strong: `Building at ${personal.employer}`, rest: "web UI and core systems" },
-  { strong: "Freelancing", rest: "websites and business apps" },
+  { strong: `Building at ${personal.employer}`, rest: "on web UI and core systems" },
+  { strong: "Freelancing", rest: "on websites and business apps" },
 ];
 ---
 
@@ -38,7 +38,7 @@ const status = [
                 <li class="flex items-baseline gap-3">
                   <span class="size-2 shrink-0 -translate-y-0.5 rounded-full bg-accent" aria-hidden="true" />
                   <span>
-                    <strong class="font-bold text-ink">{s.strong}</strong> <span class="text-dim">· {s.rest}</span>
+                    <strong class="font-bold text-ink">{s.strong}</strong> <span class="text-dim">{s.rest}</span>
                   </span>
                 </li>
               ))
@@ -63,28 +63,46 @@ const status = [
           <h3 class="mt-12 mb-2 font-display text-2xl font-extrabold">Where I've worked</h3>
           <ol class="divide-y divide-line border-y border-line">
             {
-              about.career.map((c) => (
-                <li class="py-5">
-                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <span class="font-display text-2xl font-extrabold">{c.company}</span>
-                    {c.current ? (
-                      <span class="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-sm font-bold text-accent">
-                        <span aria-hidden="true" class="relative flex size-2">
-                          <span class="absolute inset-0 rounded-full bg-accent opacity-75 motion-safe:animate-ping" />
-                          <span class="relative size-2 rounded-full bg-accent" />
-                        </span>
-                        {c.period}
-                      </span>
-                    ) : (
-                      <span class="text-sm text-dim">{c.period}</span>
-                    )}
-                  </div>
-                  <p class="text-sm font-semibold text-ink">{c.role}</p>
+              about.career.map((c) => {
+                const header = (
+                  <>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <span class="font-display text-2xl font-extrabold">{c.company}</span>
+                      <span class:list={["text-sm", c.current ? "font-bold text-accent" : "text-dim"]}>{c.period}</span>
+                    </div>
+                    <p class="text-sm font-semibold text-ink">{c.role}</p>
+                  </>
+                );
+                const body = (
                   <div class="mt-2 max-w-3xl space-y-3 leading-relaxed text-body">
-                    {c.text.map((t) => <p>{t}</p>)}
+                    {c.text.map((t) => (
+                      <p>{t}</p>
+                    ))}
                   </div>
-                </li>
-              ))
+                );
+                return (
+                  <li class="py-5">
+                    {c.current || !c.summary ? (
+                      <>
+                        {header}
+                        {body}
+                      </>
+                    ) : (
+                      <details class="job group">
+                        <summary class="cursor-pointer list-none">
+                          {header}
+                          <p class="mt-2 max-w-3xl leading-relaxed text-body">
+                            {c.summary}{" "}
+                            <span class="font-semibold whitespace-nowrap text-accent group-open:hidden">Read more</span>
+                            <span class="hidden font-semibold whitespace-nowrap text-accent group-open:inline">Show less</span>
+                          </p>
+                        </summary>
+                        {body}
+                      </details>
+                    )}
+                  </li>
+                );
+              })
             }
           </ol>
           <p class="mt-5 text-sm text-dim">{about.education}</p>
@@ -96,7 +114,10 @@ const status = [
             {
               abilities.map((a) => (
                 <div>
-                  <h3 class="font-display text-2xl font-extrabold">{a.title}</h3>
+                  <div class="flex flex-wrap items-baseline gap-x-3">
+                    <h3 class="font-display text-2xl font-extrabold">{a.title}</h3>
+                    {a.label && <span class="text-sm text-dim">{a.label}</span>}
+                  </div>
                   <p class="mt-1 leading-relaxed text-body">{a.text}</p>
                   {a.link && (
                     <a
@@ -120,7 +141,7 @@ const status = [
             {projects.map((p) => <ProjectCard project={p} />)}
           </div>
           <p class="mt-8 max-w-2xl leading-relaxed text-body">
-            These are the ones that made it to production. Smaller experiments, prototypes and side projects that never
+            These are the ones that made it to production, a couple of them since retired. Smaller experiments, prototypes and side projects that never
             went live are on my GitHub.
             <a
               href={githubUrl}
@@ -133,33 +154,24 @@ const status = [
           </p>
         </section>
 
-        <section id="now" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading title="Now building" />
-          <div class="grid gap-x-10 gap-y-6 md:grid-cols-2">
-            {
-              nowBuilding.map((q) => (
-                <div>
-                  <div class="flex flex-wrap items-baseline gap-x-3">
-                    <h3 class="font-display text-2xl font-extrabold">{q.title}</h3>
-                    <span class="text-sm text-dim">{q.label}</span>
-                  </div>
-                  <p class="mt-1 leading-relaxed text-body">{q.text}</p>
-                </div>
-              ))
-            }
-          </div>
-        </section>
-
-        <section id="contact" data-section class="min-h-[60vh] scroll-mt-10">
+        <section id="contact" data-section class="scroll-mt-10">
           <SectionHeading title="Contact" />
           <p class="max-w-2xl text-lg text-body">Have a project in mind, or just want to talk about tools and agents? Send me an email.</p>
-          <a
-            href={`mailto:${personal.email}`}
-            class="mt-6 inline-block rounded bg-accent px-6 py-3 text-lg font-bold text-on-accent transition hover:bg-accent-soft"
-          >
-            Email me
-          </a>
-          <ul class="mt-6 flex flex-wrap gap-5">
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <span class="mr-2 border-b-2 border-accent font-display text-xl font-extrabold break-all md:text-2xl">{personal.email}</span>
+            <button
+              type="button"
+              data-copy-email={personal.email}
+              class="cursor-pointer rounded border border-line bg-surface px-4 py-2 font-bold hover:border-ink"
+            >
+              <span data-copy-label>Copy</span>
+            </button>
+            <a href={`mailto:${personal.email}`} class="rounded bg-accent px-4 py-2 font-bold text-on-accent transition hover:bg-accent-soft">
+              Write an email
+            </a>
+          </div>
+          <span data-copy-status role="status" class="sr-only"></span>
+          <ul class="mt-8 flex flex-wrap gap-5">
             {
               socials.map((s) => (
                 <li>
@@ -167,7 +179,7 @@ const status = [
                     href={s.url}
                     target="_blank"
                     rel="noopener"
-                    class="font-semibold text-dim underline-offset-4 hover:text-ink hover:underline"
+                    class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
                   >
                     {s.name}
                   </a>
@@ -197,7 +209,7 @@ const status = [
     if (id === activeId) return;
     activeId = id;
     for (const link of links) {
-      link.setAttribute("aria-current", String(link.dataset.sectionLink === id));
+      link.setAttribute("aria-current", link.dataset.sectionLink === id ? "location" : "false");
     }
   }
 
@@ -300,6 +312,25 @@ const status = [
       document.querySelector<HTMLDialogElement>(`[data-project-dialog="${card.dataset.openProject}"]`)?.showModal();
     });
   }
+
+  const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const copyLabel = copyButton?.querySelector("[data-copy-label]");
+  const copyStatus = document.querySelector("[data-copy-status]");
+  let copyTimer: number | undefined;
+  copyButton?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(copyButton.dataset.copyEmail ?? "");
+    } catch {
+      return;
+    }
+    if (copyLabel) copyLabel.textContent = "Copied";
+    if (copyStatus) copyStatus.textContent = "Email address copied";
+    window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
+      if (copyLabel) copyLabel.textContent = "Copy";
+      if (copyStatus) copyStatus.textContent = "";
+    }, 2000);
+  });
 
   for (const dialog of document.querySelectorAll<HTMLDialogElement>("[data-project-dialog]")) {
     dialog.querySelector("[data-close-dialog]")?.addEventListener("click", () => dialog.close());
