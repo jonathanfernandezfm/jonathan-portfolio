@@ -77,7 +77,6 @@ body {
 .menu-label {
   font-family: var(--font-display);
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: -0.02em;
 }
 .menu-item::before {
