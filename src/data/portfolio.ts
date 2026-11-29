@@ -163,7 +163,9 @@ export const projects: Project[] = [
     tagline: "Car detailing landing page",
     description: "Landing page for a car detailing company from Kuopio.",
     status: "live",
+    url: "https://detailapex.fi",
     colors: ["#e8e8e8", "#101010", "#ff3b1a"],
+    media: { type: "video", src: "/media/projects/detail-apex.mp4", poster: "/media/projects/detail-apex.jpg" },
   },
   {
     slug: "el-barril",
