@@ -10,9 +10,12 @@ export const personal = {
   pitch: "I build web products from the first idea to production, and lately the AI tooling that helps me build them faster.",
   /** First year of professional software work; the home page derives the years from it. */
   buildingSince: 2019,
-  seoTitle: "Jonathan F. Mertanen | AI-native product engineer",
+  /** Other spellings people search for; listed in the Person schema. */
+  alternateNames: ["Jonathan F. Mertanen", "Jonathan Fernandez Mertanen", "Jonathan Fernandez", "jonathanfernandezfm"],
+  xHandle: "@JonathanFdezM",
+  seoTitle: "Jonathan Fernández Mertanen | AI-native product engineer",
   seoDescription:
-    "Jonathan F. Mertanen, AI-native product engineer. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
+    "Full-stack TypeScript engineer who ships web products from idea to production: SaaS, online stores, landing pages and AI agent tooling. Open to freelance projects.",
 };
 
 export const about = {

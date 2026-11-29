@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { personal } from "../data/portfolio";
+---
+
+<BaseLayout title={`Page not found | ${personal.name}`} noindex>
+  <main class="grid min-h-screen place-items-center px-6">
+    <div class="max-w-xl text-center">
+      <p class="font-bold text-accent">404</p>
+      <h1 class="mt-2 font-display text-5xl leading-tight font-extrabold tracking-tight md:text-6xl">Page not found</h1>
+      <p class="mt-4 text-lg text-body">This page doesn't exist. Everything lives on the home page.</p>
+      <a href="/" class="mt-8 inline-block rounded bg-accent px-4 py-2 font-bold text-on-accent transition hover:bg-accent-soft">
+        Back to the portfolio
+      </a>
+    </div>
+  </main>
+</BaseLayout>
