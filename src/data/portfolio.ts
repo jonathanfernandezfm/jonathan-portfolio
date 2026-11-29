@@ -248,8 +248,7 @@ export const projects: Project[] = [
     title: "Bastet",
     tagline: "Themed landing page",
     description: "Egyptian-themed landing page for a 3D sculpt creator on Patreon.",
-    status: "live",
-    url: "https://bastetfigures.com",
+    status: "offline",
     colors: ["#c9a24a", "#3a2a05", "#c9a24a"],
     media: {
       type: "video",
@@ -262,8 +261,7 @@ export const projects: Project[] = [
     title: "Bedroom Radio",
     tagline: "Music for emerging artists",
     description: "Music platform that gives visibility to emerging Hispanic artists, with playlist streaming.",
-    status: "live",
-    url: "https://bedroom-radio.vercel.app/",
+    status: "offline",
     colors: ["#ff4d8d", "#2a0b2a", "#ffb34d"],
     media: {
       type: "video",
