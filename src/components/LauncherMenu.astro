@@ -14,14 +14,15 @@ import { sections } from "../data/portfolio";
         data-section-link={s.id}
         aria-keyshortcuts={String(i + 1)}
         aria-current={i === 0 ? "true" : "false"}
-        class="menu-item group relative flex items-center justify-between gap-4 py-2 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-body aria-[current=true]:pl-7 aria-[current=true]:text-ink"
+        class="menu-item group relative flex items-center justify-between gap-4 py-1 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-body aria-[current=true]:pl-8"
       >
-        <span class="font-display text-[clamp(1.125rem,1.9vw,2rem)] leading-tight font-extrabold whitespace-nowrap">
+        <span aria-hidden="true" class="menu-stripes" />
+        <span class="menu-label text-[clamp(1.125rem,1.9vw,2rem)] leading-tight whitespace-nowrap">
           {s.label}
         </span>
         <span
           aria-hidden="true"
-          class="keycap grid size-9 shrink-0 place-items-center rounded-md border border-b-[3px] border-line bg-surface font-bold transition-all duration-150"
+          class="keycap grid size-8 shrink-0 place-items-center rounded-[3px] border border-b-[3px] border-line bg-surface font-bold transition-all duration-150"
         >
           {i + 1}
         </span>
