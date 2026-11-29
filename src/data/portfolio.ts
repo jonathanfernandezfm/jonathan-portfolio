@@ -48,7 +48,7 @@ export const about = {
       period: "2024 – now",
       current: true,
       text: [
-        "Five production projects so far: websites, landing pages and online stores. I work directly with the client, agree on the scope together and ship without a project manager in between. Most of them came back for more work.",
+        "Websites, landing pages and online stores, built and running in production. I work directly with the client, agree on the scope together and ship without a project manager in between. Most of my clients came back for more work.",
       ],
     },
     {
