@@ -18,7 +18,7 @@ const stats = [
     <LauncherMenu />
 
     <main id="content" class="px-6 pt-16 pb-28 md:px-12 lg:h-screen lg:overflow-y-auto lg:px-[clamp(2rem,4vw,5rem)] lg:pb-16">
-      <div class="mx-auto max-w-3xl">
+      <div class="mx-auto max-w-5xl">
         <section id="home" data-section class="mb-28 scroll-mt-10 lg:pt-[12vh]">
           <h1 class="font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] font-extrabold tracking-tight">
             {personal.firstName}<br />{personal.lastName}
@@ -26,8 +26,8 @@ const stats = [
           <p class="mt-5 mb-4 text-lg font-bold text-accent md:text-xl">
             {personal.role} based in {personal.location}
           </p>
-          <p class="max-w-xl text-lg leading-relaxed text-body">{personal.pitch}</p>
-          <dl class="mt-8 grid max-w-xl grid-cols-3 gap-3">
+          <p class="max-w-2xl text-lg leading-relaxed text-body">{personal.pitch}</p>
+          <dl class="mt-8 grid max-w-3xl grid-cols-3 gap-3">
             {
               stats.map((s) => (
                 <div class="rounded-md border border-line bg-surface px-4 py-3">
@@ -41,11 +41,11 @@ const stats = [
 
         <section id="who" data-section class="mb-28 scroll-mt-10">
           <SectionHeading title="Who I am" />
-          <div class="max-w-xl space-y-4 text-lg leading-relaxed text-body">
+          <div class="max-w-2xl space-y-4 text-lg leading-relaxed text-body">
             {about.paragraphs.map((p) => <p>{p}</p>)}
           </div>
           <h3 class="mt-12 mb-2 font-display text-2xl font-extrabold">Where I've worked</h3>
-          <ol class="max-w-2xl divide-y divide-line border-y border-line">
+          <ol class="divide-y divide-line border-y border-line">
             {
               about.career.map((c) => (
                 <li class="py-5">
@@ -64,7 +64,7 @@ const stats = [
 
         <section id="do" data-section class="mb-28 scroll-mt-10">
           <SectionHeading title="What I do" />
-          <div class="grid max-w-2xl gap-6">
+          <div class="grid gap-x-10 gap-y-6 md:grid-cols-2">
             {
               abilities.map((a) => (
                 <div>
@@ -78,14 +78,14 @@ const stats = [
 
         <section id="built" data-section class="mb-28 scroll-mt-10">
           <SectionHeading title="What I've built" />
-          <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {projects.map((p) => <ProjectCard project={p} />)}
           </div>
         </section>
 
         <section id="now" data-section class="mb-28 scroll-mt-10">
           <SectionHeading title="Now building" />
-          <div class="grid max-w-2xl gap-6">
+          <div class="grid gap-x-10 gap-y-6 md:grid-cols-2">
             {
               nowBuilding.map((q) => (
                 <div>
@@ -102,7 +102,7 @@ const stats = [
 
         <section id="contact" data-section class="min-h-[60vh] scroll-mt-10">
           <SectionHeading title="Contact" />
-          <p class="max-w-xl text-lg text-body">Have a project in mind, or just want to talk about tools and agents? Send me an email.</p>
+          <p class="max-w-2xl text-lg text-body">Have a project in mind, or just want to talk about tools and agents? Send me an email.</p>
           <a
             href={`mailto:${personal.email}`}
             class="mt-6 inline-block rounded bg-accent px-6 py-3 text-lg font-bold text-on-accent transition hover:bg-accent-soft"
