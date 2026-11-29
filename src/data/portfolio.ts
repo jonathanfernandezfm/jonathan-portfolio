@@ -16,7 +16,7 @@ export const personal = {
 
 export const about = {
   paragraphs: [
-    "I've been building web products for over seven years: mostly TypeScript and React on the frontend, Node.js and SQL on the backend, and the cloud and CI/CD setup needed to ship it.",
+    "I've been building web products for over seven years: mostly TypeScript and React on the frontend, Node.js, Java and PostgreSQL on the backend, and the cloud and CI/CD setup needed to ship fast.",
     "What I enjoy most is owning a problem from start to finish. Understand what people actually need, build it, put it in production, and then check whether it really helped. I also work well under pressure: a tight deadline or a problem in production is often where I do my best work.",
     "Outside work I play video games, ride my motorbike, and keep tweaking UIs until they feel right.",
   ],
@@ -188,6 +188,16 @@ export const projects: Project[] = [
 /** "Now building": what I'm working on right now. */
 export const nowBuilding = [
   {
+    title: "Matrix42",
+    label: "Main focus",
+    text: "Most of my work goes into the product of the company I'm with today: evolving its web UI and the core backend systems behind it as more customers come in.",
+  },
+  {
+    title: "Freelancing",
+    label: "Ongoing",
+    text: "I'm working with people on their websites and on the whole application system behind their business, so it runs better and takes less of their time.",
+  },
+  {
     title: "Software factory",
     label: "In progress",
     text: "Agents that take a request from the idea to a reviewed pull request. The goal is that I only step in where my judgement matters.",
@@ -196,6 +206,11 @@ export const nowBuilding = [
     title: "T3 fork",
     label: "Using it daily",
     text: "My own app for running and coordinating coding agents. Every week something changes based on what got in my way.",
+  },
+  {
+    title: "Agent fleet",
+    label: "Using it daily",
+    text: "My own personal agent fleet, deployed to every cloud VM I use for development, so the same setup is ready wherever I work.",
   },
 ];
 
