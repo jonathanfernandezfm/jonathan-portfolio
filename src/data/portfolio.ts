@@ -210,6 +210,11 @@ export const projects: Project[] = [
     status: "live",
     url: "https://github.com/jonathanfernandezfm/merge",
     colors: ["#ff1a5e", "#1a0b14", "#1affd5"],
+    media: {
+      type: "image",
+      src: "/media/projects/merge.webp",
+      alt: "A Merge thread showing a finished agent turn with its steps and changed files, next to the thread sidebar",
+    },
     details: ["Agents plan, code and check the work along the way", "I use it every day to build my own projects"],
   },
   {
