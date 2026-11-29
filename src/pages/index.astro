@@ -6,10 +6,13 @@ import ProjectCard from "../components/ProjectCard.astro";
 import ProjectDialog from "../components/ProjectDialog.astro";
 import { personal, about, abilities, projects, nowBuilding, socials } from "../data/portfolio";
 
-const stats = [
-  { value: personal.yearsShipping, label: "Years building software" },
-  { value: String(projects.length), label: "Products shipped" },
-  { value: String(nowBuilding.length), label: "Projects in progress" },
+// Recomputed on every build, so the number never goes stale.
+const yearsBuilding = new Date().getFullYear() - personal.buildingSince;
+
+const status = [
+  { strong: `${yearsBuilding}+ years`, rest: `building software, since ${personal.buildingSince}` },
+  { strong: `Building at ${personal.employer}`, rest: "web UI and core systems" },
+  { strong: "Freelancing", rest: "websites and business apps" },
 ];
 ---
 
@@ -27,16 +30,27 @@ const stats = [
             {personal.role}
           </p>
           <p class="max-w-2xl text-lg leading-relaxed text-body">{personal.pitch}</p>
-          <dl class="mt-8 grid max-w-3xl grid-cols-3 gap-3">
+          <ul class="mt-8 max-w-2xl space-y-2 text-base md:text-lg">
             {
-              stats.map((s) => (
-                <div class="rounded-md border border-line bg-surface px-4 py-3">
-                  <dd class="font-display text-4xl leading-none font-extrabold text-ink">{s.value}</dd>
-                  <dt class="mt-1 text-sm text-dim">{s.label}</dt>
-                </div>
+              status.map((s) => (
+                <li class="flex items-baseline gap-3">
+                  <span class="size-2 shrink-0 -translate-y-0.5 rounded-full bg-accent" aria-hidden="true" />
+                  <span>
+                    <strong class="font-bold text-ink">{s.strong}</strong> <span class="text-dim">· {s.rest}</span>
+                  </span>
+                </li>
               ))
             }
-          </dl>
+            <li class="flex items-baseline gap-3">
+              <span class="size-2 shrink-0 -translate-y-0.5 rounded-full bg-accent" aria-hidden="true" />
+              <span>
+                <strong class="font-bold text-ink">Open to new projects</strong>{" "}
+                <a href={`mailto:${personal.email}`} class="font-semibold text-accent underline-offset-4 hover:underline">
+                  Email me →
+                </a>
+              </span>
+            </li>
+          </ul>
         </section>
 
         <section id="who" data-section class="mb-28 scroll-mt-10">

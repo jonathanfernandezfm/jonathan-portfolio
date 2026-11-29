@@ -8,7 +8,8 @@ export const personal = {
   employer: "Matrix42",
   email: "jonathanfernandezfm@gmail.com",
   pitch: "I build web products from the first idea to production, and lately the AI tooling that helps me build them faster.",
-  yearsShipping: "7+",
+  /** First year of professional software work; the home page derives the years from it. */
+  buildingSince: 2019,
   seoTitle: "Jonathan F. Mertanen — AI-native product engineer",
   seoDescription:
     "Jonathan F. Mertanen, AI-native product engineer. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
