@@ -1,0 +1,39 @@
+---
+import type { Project } from "../data/portfolio";
+import ProjectMedia from "./ProjectMedia.astro";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const isLive = project.status === "live";
+---
+
+<button
+  type="button"
+  data-open-project={project.slug}
+  class="group relative h-44 overflow-hidden rounded-lg border border-white/10 text-left transition duration-200 hover:-translate-y-1 hover:border-accent hover:shadow-[0_10px_30px_rgb(255_122_26/0.25)] focus-visible:border-accent focus-visible:outline-none md:h-52"
+>
+  <ProjectMedia project={project} mode="preview" />
+  <span class="absolute inset-0 bg-linear-to-b from-transparent from-35% to-black/85"></span>
+
+  <span
+    class:list={[
+      "absolute top-2.5 left-2.5 rounded-sm px-2 py-0.5 font-display text-xs font-extrabold tracking-[0.15em]",
+      isLive ? "bg-accent text-[#111]" : "bg-black/60",
+    ]}
+  >
+    {isLive ? "LIVE" : "DEMO"}
+  </span>
+  <span
+    aria-hidden="true"
+    class="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-white/15 text-xs opacity-0 transition-opacity group-hover:opacity-100"
+  >
+    ▶
+  </span>
+
+  <span class="absolute inset-x-3.5 bottom-3">
+    <span class="block font-display text-2xl leading-none font-black uppercase">{project.title}</span>
+    <span class="text-xs text-[#cfd2e6]">{project.tagline}</span>
+  </span>
+</button>

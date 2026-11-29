@@ -2,146 +2,164 @@ export const siteUrl = "https://jonathanfernandezfm.com";
 
 export const personal = {
   name: "Jonathan Fernández Mertanen",
-  shortName: "jfm",
-  title: "Full Stack Developer",
-  subtitle: "Information Systems Engineer & Web Enthusiast",
-  location: "Kuopio, Finland",
-  origin: "Spain",
+  firstName: "Jonathan",
+  lastName: "F. Mertanen",
+  role: "Product engineer",
   employer: "Matrix42",
+  location: "Kuopio, Finland",
   email: "jonathanfernandezfm@gmail.com",
-  description: "I build modern web experiences with passion and precision. From robust backends to pixel-perfect frontends, I craft digital products that make a difference.",
-  tagline: "Looking for new challenges and horizons",
-  photo: "/images/jonathan_photo.png",
-  seoDescription: "Portfolio of Jonathan F. Mertanen — Full Stack Developer based in Kuopio, Finland. Specializing in Angular, TypeScript, React, Node.js, and cloud architecture at Matrix42.",
+  pitch: "I build products people actually use, and the AI-powered factory that helps me build them.",
+  yearsShipping: "6+",
+  seoTitle: "Jonathan F. Mertanen — Product engineer",
+  seoDescription:
+    "Jonathan F. Mertanen, product engineer in Kuopio, Finland. Building products, AI agent tooling and a personal software factory.",
 };
 
-export const socials = [
-  { name: "GitHub", url: "https://github.com/jonathanfernandezfm", icon: "github" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/jonathanfernandezfm/", icon: "linkedin" },
-  { name: "Twitter", url: "https://twitter.com/JonathanFdezM", icon: "twitter" },
-  { name: "Instagram", url: "https://www.instagram.com/jonathanfdez_poak/", icon: "instagram" },
-  { name: "Fiverr", url: "https://www.fiverr.com/jonathan_fm_dev", icon: "fiverr" },
-  { name: "Upwork", url: "https://www.upwork.com/freelancers/~01f7fd565178a2c4a7", icon: "upwork" },
-];
+export const about = {
+  text: "Spanish engineer living in Finland. Gamer, motorbike rider, and someone who can't stop tweaking a UI until it feels right.",
+  career: [
+    { company: "Matrix42", role: "Software Engineer", current: true },
+    { company: "Valannia", role: "Team Lead & Head of DevOps", current: true },
+    { company: "The Cloud Gate", role: "Full Stack Developer", current: false },
+  ],
+};
 
-export const skills = [
-  "Angular", "React", "React Native", "TypeScript", "JavaScript",
-  "Node.js", "Next.js", "Astro", "HTML", "CSS",
-  "Java", "MongoDB", "C++", "PHP", "WordPress",
-  "Git", "Google Cloud", "Tailwind CSS", "PostgreSQL",
-];
-
-export const interests = [
+/** "What I do": things that show how I work, not a list of skills. */
+export const abilities = [
   {
-    title: "Frontend Development",
-    description: "My core focus and passion. I thrive on building intuitive interfaces and crafting experiences that genuinely help users.",
-    icon: "code",
+    key: "Q",
+    title: "Software factory",
+    text: "My own pipeline of AI agents that plan, code and review.",
   },
   {
-    title: "UI/UX Design",
-    description: "Beyond writing code, I love exploring design trends, prototyping ideas, and refining the intersection of aesthetics and usability.",
-    icon: "palette",
+    key: "E",
+    title: "Custom T3 fork",
+    text: "An agent harness tuned to how I work every day.",
   },
   {
-    title: "Backend Architecture",
-    description: "The backbone of every great frontend. I enjoy designing APIs, connecting services, and seeing the full stack come together.",
-    icon: "server",
-  },
-  {
-    title: "AI & Agentic Code",
-    description: "From leveraging LLMs for development workflows to building AI-powered agents, I explore how artificial intelligence reshapes the way we write and ship software.",
-    icon: "sparkles",
-  },
-  {
-    title: "Cloud & DevOps",
-    description: "From CI/CD pipelines to cloud infrastructure, I embrace the tools that streamline development and accelerate delivery.",
-    icon: "cloud",
-  },
-  {
-    title: "Emerging Technologies",
-    description: "Technology evolves constantly, and so do I. I actively seek out new tools, frameworks, and paradigms to stay ahead of the curve.",
-    icon: "sparkles",
+    key: "R",
+    title: "Tool hunter",
+    text: "I try new tools early and keep only what earns its place.",
   },
 ];
 
-export const projects = [
+/**
+ * Project media lives in /public/media/projects/.
+ * - video: short muted loop of the product (mp4/webm). Add a poster image for the first frame.
+ * - image: screenshot of the product.
+ * Without media the card shows a "demo coming soon" placeholder.
+ */
+export type ProjectMedia =
+  | { type: "video"; src: string; poster?: string }
+  | { type: "image"; src: string; alt: string };
+
+export type Project = {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  status: "live" | "offline";
+  url?: string;
+  /** Fallback colors for the card when there is no media yet. */
+  colors: [string, string, string];
+  media?: ProjectMedia;
+};
+
+export const projects: Project[] = [
   {
+    slug: "pledgy",
     title: "Pledgy",
-    role: "Full Stack Developer",
-    description: "Content delivery platform for Patreon with seamless integration, OAuth authentication, and subscription-based item delivery management. Enables creators to manage and distribute digital content to their patrons effortlessly.",
+    tagline: "Patreon content delivery",
+    description:
+      "Lets creators deliver digital content to their patrons automatically, based on their Patreon subscription tier.",
+    status: "live",
     url: "https://pledgy.app",
-    tech: ["Next.js", "TypeScript", "Patreon API", "OAuth"],
-    type: "Content Platform",
+    colors: ["#ff7a1a", "#7a1aff", "#1a9fff"],
   },
   {
+    slug: "s3client",
     title: "S3Client",
-    role: "Full Stack Developer",
-    description: "S3-compatible cloud storage client with Clerk authentication. Provides a Google Drive-like interface for managing S3 instances, enabling intuitive file upload, download, and organization across buckets.",
-    tech: ["Vite", "React", "TypeScript", "Clerk", "S3"],
-    type: "Cloud Tool",
+    tagline: "Drive-like S3 client",
+    description:
+      "A Google Drive-like interface for any S3-compatible storage: browse buckets, upload, download and organise files.",
+    status: "offline",
+    colors: ["#1affb2", "#1a4dff", "#0b0c14"],
   },
   {
-    title: "Bastet Landing",
-    role: "Frontend Developer",
-    description: "Landing page for a Patreon profile of a 3D sculpt STL creator, featuring an Egyptian-inspired thematic design with immersive visuals and a bold aesthetic.",
+    slug: "gta-rp",
+    title: "GTA V RP",
+    tagline: "In-game React UI",
+    description:
+      "Private roleplay server for one of the biggest Spanish GTA V communities, with a React UI rendered inside the game.",
+    status: "offline",
+    colors: ["#ffd51a", "#ff1a5e", "#2a0b2a"],
+  },
+  {
+    slug: "bastet",
+    title: "Bastet",
+    tagline: "Themed landing page",
+    description: "Egyptian-themed landing page for a 3D sculpt creator on Patreon.",
+    status: "live",
     url: "https://bastetfigures.com",
-    tech: ["Vite", "Bun", "TypeScript"],
-    type: "Landing Page",
+    colors: ["#c9a24a", "#3a2a05", "#c9a24a"],
   },
   {
+    slug: "plenion",
     title: "Plenion",
-    role: "Full Stack Developer",
-    duration: "3 years",
-    company: "The Cloud Gate S.L — Granada, Spain",
-    description: "SaaS platform integrating cloud functionalities from Microsoft and Google into Plenion systems. Built an API in Java and Google Cloud alongside a customer-facing web portal in Angular.",
-    tech: ["Java", "Google Cloud", "Angular", "TypeScript"],
-    type: "SaaS Platform",
+    tagline: "Cloud SaaS platform",
+    description:
+      "SaaS platform that brings Microsoft and Google cloud features into Plenion systems, with a customer web portal.",
+    status: "offline",
+    colors: ["#1a6bff", "#0b1a3a", "#4dd2ff"],
   },
   {
+    slug: "bedroom-radio",
     title: "Bedroom Radio",
-    role: "Full Stack Developer",
-    description: "Music platform bringing visibility to emerging Hispanic artists. Built with Next.js for the frontend and Strapi CMS for content management, featuring real-time playlist streaming.",
+    tagline: "Music for emerging artists",
+    description: "Music platform that gives visibility to emerging Hispanic artists, with playlist streaming.",
+    status: "live",
     url: "https://bedroom-radio.vercel.app/",
-    tech: ["Next.js", "Strapi", "React", "Node.js"],
-    type: "Music Platform",
+    colors: ["#ff4d8d", "#2a0b2a", "#ffb34d"],
   },
   {
+    slug: "amai-takahashi",
     title: "Amai Takahashi",
-    role: "Full Stack Developer",
-    description: "Portfolio for a 3D digital sculptor showcasing designs and creations for 3D printing. Static site built with Next.js, deployed on Vercel with CI/CD via GitHub.",
+    tagline: "3D sculptor portfolio",
+    description: "Portfolio for a 3D digital sculptor, showcasing designs made for 3D printing.",
+    status: "live",
     url: "https://amaitakahashi.com",
-    tech: ["Next.js", "Vercel", "CMS"],
-    type: "Portfolio",
-  },
-  {
-    title: "GTA V Private Server",
-    role: "Full Stack Developer",
-    description: "One of the biggest Spanish GTA V Roleplay communities. Developed a private roleplay server with a Node.js backend and React UI rendered in a Chromium embedded instance within the game.",
-    tech: ["Node.js", "React", "JavaScript"],
-    type: "Game Server",
+    colors: ["#b38cff", "#1b1640", "#ff8cd9"],
   },
 ];
 
-export const experience = [
+/** "Now building": work in progress. Progress is a rough 0-100 feeling, not a metric. */
+export const nowBuilding = [
   {
-    company: "Matrix42",
-    role: "Software Engineer",
-    location: "Kuopio, Finland",
-    duration: "4 years",
-    current: true,
+    title: "Software factory",
+    label: "In progress",
+    text: "Agents that take a request from idea to reviewed pull request.",
+    progress: 60,
   },
   {
-    company: "Valannia",
-    role: "Team Lead & Head of DevOps",
-    location: "Remote",
-    duration: "2 years",
-    current: true,
-  },
-  {
-    company: "The Cloud Gate S.L",
-    role: "Full Stack Developer",
-    location: "Granada, Spain",
-    duration: "3 years",
-    current: false,
+    title: "T3 fork",
+    label: "Daily driver",
+    text: "My own harness for running and orchestrating coding agents.",
+    progress: 80,
   },
 ];
+
+export const socials = [
+  { name: "GitHub", url: "https://github.com/jonathanfernandezfm" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/jonathanfernandezfm/" },
+  { name: "X", url: "https://twitter.com/JonathanFdezM" },
+  { name: "Instagram", url: "https://www.instagram.com/jonathanfdez_poak/" },
+];
+
+export const sections = [
+  { id: "home", label: "Home", short: "Home" },
+  { id: "who", label: "Who I am", short: "Me" },
+  { id: "do", label: "What I do", short: "Do" },
+  { id: "built", label: "What I've built", short: "Built" },
+  { id: "now", label: "Now building", short: "Now" },
+  { id: "contact", label: "Contact", short: "Contact" },
+] as const;

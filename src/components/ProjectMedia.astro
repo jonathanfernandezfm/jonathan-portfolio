@@ -1,0 +1,47 @@
+---
+import type { Project } from "../data/portfolio";
+
+interface Props {
+  project: Project;
+  /** "preview": muted loop for the card. "full": with controls, for the dialog. */
+  mode: "preview" | "full";
+}
+const { project, mode } = Astro.props;
+const { media, colors } = project;
+const fallback = `background-image: linear-gradient(120deg, ${colors.join(", ")})`;
+---
+
+{
+  media?.type === "video" ? (
+    mode === "preview" ? (
+      <video
+        data-preview-video
+        class="absolute inset-0 size-full object-cover"
+        src={media.src}
+        poster={media.poster}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+      />
+    ) : (
+      <video class="aspect-video w-full bg-black object-contain" src={media.src} poster={media.poster} controls playsinline preload="none" />
+    )
+  ) : media?.type === "image" ? (
+    <img
+      class:list={[mode === "preview" ? "absolute inset-0 size-full object-cover" : "aspect-video w-full object-cover"]}
+      src={media.src}
+      alt={mode === "preview" ? "" : media.alt}
+      loading="lazy"
+    />
+  ) : mode === "preview" ? (
+    <div class="card-fallback absolute inset-0" style={fallback} />
+  ) : (
+    <div class="card-fallback grid aspect-video w-full place-items-center" style={fallback}>
+      <span class="rounded bg-black/60 px-3 py-1 font-display text-sm font-extrabold tracking-[0.15em] uppercase">
+        Demo coming soon
+      </span>
+    </div>
+  )
+}

@@ -1,0 +1,58 @@
+---
+import { sections } from "../data/portfolio";
+---
+
+<!-- Desktop: fixed launcher column (40%) -->
+<nav
+  aria-label="Sections"
+  class="relative hidden h-screen flex-col justify-center gap-1 border-r border-white/5 bg-linear-to-r from-black/60 to-black/15 py-8 pl-[clamp(1.5rem,4vw,4.5rem)] lg:flex"
+>
+  {
+    sections.map((s, i) => (
+      <a
+        href={`#${s.id}`}
+        data-section-link={s.id}
+        aria-keyshortcuts={String(i + 1)}
+        aria-current={i === 0 ? "true" : "false"}
+        class="menu-item group relative flex items-center justify-between gap-4 py-2 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-[#c9cce2] aria-[current=true]:pl-7 aria-[current=true]:text-white"
+      >
+        <span class="font-display text-[clamp(2rem,3.6vw,3.75rem)] leading-none font-black whitespace-nowrap uppercase">
+          {s.label}
+        </span>
+        <span
+          aria-hidden="true"
+          class="keycap grid size-9 shrink-0 place-items-center rounded-md border border-b-[3px] border-white/15 bg-white/[0.03] font-display text-base font-extrabold transition-all duration-150"
+        >
+          {i + 1}
+        </span>
+      </a>
+    ))
+  }
+
+  <div
+    aria-hidden="true"
+    class="absolute bottom-6 left-[clamp(1.5rem,4vw,4.5rem)] flex gap-5 font-display text-xs font-bold tracking-[0.15em] text-dim uppercase"
+  >
+    <span><kbd class="mr-1.5 rounded border border-white/20 px-1.5 text-ink">1-6</kbd>Jump</span>
+    <span><kbd class="mr-1.5 rounded border border-white/20 px-1.5 text-ink">↑↓</kbd>Navigate</span>
+  </div>
+</nav>
+
+<!-- Mobile: bottom HUD bar -->
+<nav
+  aria-label="Sections"
+  class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-white/10 bg-bg/90 backdrop-blur-md lg:hidden"
+>
+  {
+    sections.map((s, i) => (
+      <a
+        href={`#${s.id}`}
+        data-section-link={s.id}
+        aria-current={i === 0 ? "true" : "false"}
+        class="bar-item py-3 text-center font-display text-sm font-extrabold tracking-wide text-mute uppercase"
+      >
+        {s.short}
+      </a>
+    ))
+  }
+</nav>
