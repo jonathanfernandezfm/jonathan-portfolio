@@ -9,6 +9,8 @@ import { personal, about, abilities, projects, socials } from "../data/portfolio
 // Recomputed on every build, so the number never goes stale.
 const yearsBuilding = new Date().getFullYear() - personal.buildingSince;
 
+const year = new Date().getFullYear();
+
 const githubUrl = socials.find((s) => s.name === "GitHub")?.url;
 
 const status = [
@@ -154,7 +156,7 @@ const status = [
           </p>
         </section>
 
-        <section id="contact" data-section class="min-h-[70vh] scroll-mt-10">
+        <section id="contact" data-section class="flex min-h-[70vh] scroll-mt-10 flex-col">
           <SectionHeading title="Contact" />
           <p class="max-w-2xl text-lg text-body">Have a project in mind, or just want to talk about tools and agents? Send me an email.</p>
           <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -187,6 +189,14 @@ const status = [
               ))
             }
           </ul>
+          <div class="mt-auto pt-16">
+            <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-dim">
+              <span>© {year} {personal.name}</span>
+              <a href="#home" data-back-to-top class="font-semibold underline-offset-4 hover:text-ink hover:underline">
+                Back to top<kbd class="ml-2 hidden rounded border border-line px-1.5 text-ink no-underline lg:inline">1</kbd>
+              </a>
+            </footer>
+          </div>
         </section>
       </div>
     </main>
@@ -271,6 +281,11 @@ const status = [
       goTo(sections.findIndex((s) => s.id === link.dataset.sectionLink));
     });
   }
+
+  document.querySelector("[data-back-to-top]")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    goTo(0);
+  });
 
   function pressKeycap(index: number) {
     const link = links.find((l) => l.dataset.sectionLink === sections[index]?.id);
