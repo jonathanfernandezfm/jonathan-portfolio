@@ -51,7 +51,7 @@ const stats = [
                 <li class="py-5">
                   <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <span class="font-display text-2xl font-extrabold">{c.company}</span>
-                    {/\bnow\b/.test(c.period) ? (
+                    {c.current ? (
                       <span class="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 text-sm font-bold text-accent">
                         <span aria-hidden="true" class="relative flex size-2">
                           <span class="absolute inset-0 rounded-full bg-accent opacity-75 motion-safe:animate-ping" />

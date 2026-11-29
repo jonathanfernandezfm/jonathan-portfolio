@@ -52,6 +52,16 @@ export const about = {
       ],
     },
     {
+      company: "Bulkamancer",
+      role: "AI-native product engineer, 3D figure studio",
+      period: "2026 – now, freelance",
+      current: true,
+      text: [
+        "Bulkamancer releases new 3D figure files every month for its subscribers. I built the web app that delivers them, bringing Patreon, Boosty, MyMiniFactory and Cults3D together in one place.",
+        "Behind it there's a system to manage the releases and notify subscribers about them, and an entitlement engine I built that decides what each subscriber can download.",
+      ],
+    },
+    {
       company: "The Cloud Gate",
       role: "Full-stack engineer, cloud integration",
       period: "2019 – 2022",
