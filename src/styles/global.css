@@ -72,6 +72,7 @@ body {
 
 /* Launcher menu item: racing-style diagonal slab that sweeps in from the left */
 .menu-item {
+  --menu-slant: 0.9rem;
   isolation: isolate;
 }
 .menu-label {
@@ -85,22 +86,22 @@ body {
 .menu-item::before {
   content: "";
   position: absolute;
-  inset: 0.15rem 0 0.15rem -1.5rem;
+  inset: 0.15rem 0 0.15rem -1.25rem;
   z-index: -1;
   background: linear-gradient(
-    115deg,
-    transparent 0 0.9rem,
-    var(--color-accent) 0.9rem 60%,
+    90deg,
+    var(--color-accent) 0 60%,
     color-mix(in srgb, var(--color-accent) 40%, transparent) 85%,
     transparent
   );
-  clip-path: inset(0 100% 0 0);
+  /* Parallelogram: the left edge is a full diagonal, never a vertical cut */
+  clip-path: polygon(var(--menu-slant) 0, var(--menu-slant) 0, 0 100%, 0 100%);
   transition: clip-path 0.3s cubic-bezier(0.3, 0.9, 0.3, 1);
 }
 .menu-item::after {
   content: "";
   position: absolute;
-  left: -1.5rem;
+  left: -1.25rem;
   right: 20%;
   bottom: -0.2rem;
   height: 3px;
@@ -112,12 +113,18 @@ body {
 }
 .menu-stripes {
   position: absolute;
-  left: -1.5rem;
+  left: -2.5rem;
   top: 0.15rem;
   bottom: 0.15rem;
-  width: 1.4rem;
+  width: 1.6rem;
   z-index: -1;
   background: repeating-linear-gradient(115deg, var(--color-accent) 0 4px, transparent 4px 9px);
+  clip-path: polygon(
+    var(--menu-slant) 0,
+    100% 0,
+    calc(100% - var(--menu-slant)) 100%,
+    0 100%
+  );
   opacity: 0;
   transform: translateX(-1rem);
   transition:
@@ -131,7 +138,7 @@ body {
   color: var(--color-on-accent);
 }
 .menu-item[aria-current="true"]::before {
-  clip-path: inset(0 0 0 0);
+  clip-path: polygon(var(--menu-slant) 0, 100% 0, 100% 100%, 0 100%);
 }
 .menu-item[aria-current="true"]::after {
   transform: skewX(-30deg) scaleX(1);
