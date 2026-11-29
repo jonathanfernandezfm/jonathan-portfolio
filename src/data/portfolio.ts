@@ -292,6 +292,11 @@ export const projects: Project[] = [
       "Private roleplay server for one of the biggest Spanish GTA V communities, with a React UI rendered inside the game.",
     status: "offline",
     colors: ["#ffd51a", "#ff1a5e", "#2a0b2a"],
+    media: {
+      type: "image",
+      src: "/media/projects/gta-rp.webp",
+      alt: "In-game inventory UI showing trunk, backpack and pocket grids with a use, give and drop menu over a GTA V street",
+    },
   },
 ];
 
