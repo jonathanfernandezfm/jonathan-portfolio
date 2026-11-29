@@ -224,7 +224,7 @@ export const projects: Project[] = [
     tagline: "Patreon content delivery",
     description:
       "Lets creators deliver digital content to their patrons automatically, based on their Patreon subscription tier.",
-    status: "live",
+    status: "offline",
     url: "https://pledgy.app",
     colors: ["#ff7a1a", "#7a1aff", "#1a9fff"],
     media: { type: "video", src: "/media/projects/pledgy.mp4", poster: "/media/projects/pledgy.jpg" },
