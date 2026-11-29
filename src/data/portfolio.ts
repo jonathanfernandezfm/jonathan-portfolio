@@ -235,6 +235,11 @@ export const projects: Project[] = [
       "A Google Drive-like interface for any S3-compatible storage: browse buckets, upload, download and organise files.",
     status: "offline",
     colors: ["#1affb2", "#1a4dff", "#0b0c14"],
+    media: {
+      type: "video",
+      src: "/media/projects/s3dock.mp4",
+      poster: "/media/projects/s3dock.jpg",
+    },
   },
   {
     slug: "bastet",
