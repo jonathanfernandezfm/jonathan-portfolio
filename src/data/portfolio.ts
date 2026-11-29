@@ -207,15 +207,6 @@ export const projects: Project[] = [
     colors: ["#1affb2", "#1a4dff", "#0b0c14"],
   },
   {
-    slug: "gta-rp",
-    title: "GTA V RP",
-    tagline: "In-game React UI",
-    description:
-      "Private roleplay server for one of the biggest Spanish GTA V communities, with a React UI rendered inside the game.",
-    status: "offline",
-    colors: ["#ffd51a", "#ff1a5e", "#2a0b2a"],
-  },
-  {
     slug: "bastet",
     title: "Bastet",
     tagline: "Themed landing page",
@@ -250,6 +241,15 @@ export const projects: Project[] = [
     status: "live",
     url: "https://amaitakahashi.com",
     colors: ["#b38cff", "#1b1640", "#ff8cd9"],
+  },
+  {
+    slug: "gta-rp",
+    title: "GTA V RP",
+    tagline: "In-game React UI",
+    description:
+      "Private roleplay server for one of the biggest Spanish GTA V communities, with a React UI rendered inside the game.",
+    status: "offline",
+    colors: ["#ffd51a", "#ff1a5e", "#2a0b2a"],
   },
 ];
 
