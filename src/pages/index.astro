@@ -9,6 +9,8 @@ import { personal, about, abilities, projects, nowBuilding, socials } from "../d
 // Recomputed on every build, so the number never goes stale.
 const yearsBuilding = new Date().getFullYear() - personal.buildingSince;
 
+const githubUrl = socials.find((s) => s.name === "GitHub")?.url;
+
 const status = [
   { strong: `${yearsBuilding}+ years`, rest: `building software, since ${personal.buildingSince}` },
   { strong: `Building at ${personal.employer}`, rest: "web UI and core systems" },
@@ -117,6 +119,18 @@ const status = [
           <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {projects.map((p) => <ProjectCard project={p} />)}
           </div>
+          <p class="mt-8 max-w-2xl leading-relaxed text-body">
+            These are the ones that made it to production. Smaller experiments, prototypes and side projects that never
+            went live are on my GitHub.
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener"
+              class="font-semibold text-accent underline-offset-4 hover:underline"
+            >
+              See more on GitHub ↗
+            </a>
+          </p>
         </section>
 
         <section id="now" data-section class="mb-28 scroll-mt-10">
