@@ -316,13 +316,20 @@ const status = [
     }
   });
 
-  // Project cards: play the preview loop on hover, open the demo dialog on click.
+  // Project cards: autoplay the preview loop while it is on screen, open the demo dialog on click.
+  const previewObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) void video.play().catch(() => {});
+        else video.pause();
+      }
+    },
+    { threshold: 0.25 },
+  );
   for (const card of document.querySelectorAll<HTMLButtonElement>("[data-open-project]")) {
     const preview = card.querySelector<HTMLVideoElement>("[data-preview-video]");
-    if (preview && !reducedMotion.matches) {
-      card.addEventListener("mouseenter", () => void preview.play().catch(() => {}));
-      card.addEventListener("mouseleave", () => preview.pause());
-    }
+    if (preview && !reducedMotion.matches) previewObserver.observe(preview);
     card.addEventListener("click", () => {
       document.querySelector<HTMLDialogElement>(`[data-project-dialog="${card.dataset.openProject}"]`)?.showModal();
     });
