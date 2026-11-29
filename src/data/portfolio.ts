@@ -59,8 +59,7 @@ export const about = {
       current: true,
       text: [
         "Bulkamancer releases new 3D figure files every month for its subscribers. I built the web app that delivers them, bringing Patreon, Boosty, MyMiniFactory and Cults3D together in one place.",
-        "Behind it there's a system to manage the releases and notify subscribers about them, and an entitlement engine I built that decides what each subscriber can download.",
-        "Altogether: a subscriber website with the model library and upcoming releases, a painting contest run end to end by a Discord bot, a large admin panel to manage the library, releases and background workers, and the infrastructure on Cloudflare with staging, production and email, plus the admin panel deployed with Dokploy.",
+        "Behind the site, where subscribers browse their library and upcoming releases, there's a system to manage and announce releases, an entitlement engine that decides what each subscriber can download, and a large admin panel for the library, releases and background workers. I also built a painting contest run end to end by a Discord bot, and the infrastructure on Cloudflare with staging, production and email, plus Dokploy for the admin panel.",
       ],
     },
     {
