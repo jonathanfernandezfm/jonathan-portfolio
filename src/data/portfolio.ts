@@ -10,7 +10,7 @@ export const personal = {
   pitch: "I build web products from the first idea to production, and lately the AI tooling that helps me build them faster.",
   /** First year of professional software work; the home page derives the years from it. */
   buildingSince: 2019,
-  seoTitle: "Jonathan F. Mertanen — AI-native product engineer",
+  seoTitle: "Jonathan F. Mertanen | AI-native product engineer",
   seoDescription:
     "Jonathan F. Mertanen, AI-native product engineer. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
 };
