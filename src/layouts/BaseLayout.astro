@@ -21,7 +21,6 @@ const jsonLd = {
         email: `mailto:${personal.email}`,
         jobTitle: personal.role,
         worksFor: [{ "@type": "Organization", name: "Matrix42" }, { "@type": "Organization", name: "Valannia" }],
-        address: { "@type": "PostalAddress", addressLocality: "Kuopio", addressCountry: "FI" },
         sameAs: socials.map((s) => s.url),
       },
     },

@@ -6,18 +6,17 @@ export const personal = {
   lastName: "F. Mertanen",
   role: "Product engineer",
   employer: "Matrix42",
-  location: "Kuopio, Finland",
   email: "jonathanfernandezfm@gmail.com",
   pitch: "I build web products from the first idea to production, and lately the AI tooling that helps me build them faster.",
   yearsShipping: "7+",
   seoTitle: "Jonathan F. Mertanen — Product engineer",
   seoDescription:
-    "Jonathan F. Mertanen, product engineer in Kuopio, Finland. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
+    "Jonathan F. Mertanen, product engineer. Full-stack TypeScript, React and Node.js, plus AI agent tooling.",
 };
 
 export const about = {
   paragraphs: [
-    "I'm a Spanish software engineer living in Kuopio, Finland. I've been building web products for over seven years: mostly TypeScript and React on the frontend, Node.js and SQL on the backend, and the cloud and CI/CD setup needed to ship it.",
+    "I've been building web products for over seven years: mostly TypeScript and React on the frontend, Node.js and SQL on the backend, and the cloud and CI/CD setup needed to ship it.",
     "What I enjoy most is owning a problem from start to finish. Understand what people actually need, build it, put it in production, and then check whether it really helped. I'm happy working without much process around me.",
     "Outside work I play video games, ride my motorbike, and keep tweaking UIs until they feel right.",
   ],
