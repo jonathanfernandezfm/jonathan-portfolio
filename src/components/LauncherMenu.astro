@@ -5,7 +5,7 @@ import { personal, sections } from "../data/portfolio";
 <!-- Desktop: fixed launcher column (30%) -->
 <nav
   aria-label="Sections"
-  class="relative hidden h-screen flex-col justify-center gap-1 border-r border-line bg-panel py-8 pl-[clamp(1.5rem,4vw,4.5rem)] lg:flex"
+  class="relative hidden h-screen flex-col justify-center gap-2 border-r border-line bg-panel py-8 pl-[clamp(1.5rem,4vw,4.5rem)] lg:flex"
 >
   <a
     href="#home"
@@ -21,7 +21,7 @@ import { personal, sections } from "../data/portfolio";
         data-section-link={s.id}
         aria-keyshortcuts={String(i + 1)}
         aria-current={i === 0 ? "location" : "false"}
-        class="menu-item group relative flex items-center justify-between gap-4 py-1 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-body aria-[current=location]:pl-8"
+        class="menu-item group relative flex items-center justify-between gap-4 py-3 pr-[clamp(1.5rem,3vw,3.5rem)] pl-5 text-mute transition-[color,padding] duration-200 hover:pl-7 hover:text-body aria-[current=location]:pl-8"
       >
         <span aria-hidden="true" class="menu-stripes" />
         <span class="menu-label text-[clamp(1.125rem,1.9vw,2rem)] leading-tight whitespace-nowrap">
