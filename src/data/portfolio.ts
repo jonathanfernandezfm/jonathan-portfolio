@@ -234,7 +234,8 @@ export const projects: Project[] = [
     tagline: "Drive-like S3 client",
     description:
       "A Google Drive-like interface for any S3-compatible storage: browse buckets, upload, download and organise files.",
-    status: "offline",
+    status: "live",
+    url: "https://s3dock.com",
     colors: ["#1affb2", "#1a4dff", "#0b0c14"],
     media: {
       type: "video",
