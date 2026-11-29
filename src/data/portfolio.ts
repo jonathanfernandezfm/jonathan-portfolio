@@ -17,7 +17,7 @@ export const personal = {
 export const about = {
   paragraphs: [
     "I've been building web products for over seven years: mostly TypeScript and React on the frontend, Node.js and SQL on the backend, and the cloud and CI/CD setup needed to ship it.",
-    "What I enjoy most is owning a problem from start to finish. Understand what people actually need, build it, put it in production, and then check whether it really helped. I'm happy working without much process around me.",
+    "What I enjoy most is owning a problem from start to finish. Understand what people actually need, build it, put it in production, and then check whether it really helped. I also work well under pressure: a tight deadline or a problem in production is often where I do my best work.",
     "Outside work I play video games, ride my motorbike, and keep tweaking UIs until they feel right.",
   ],
   career: [
