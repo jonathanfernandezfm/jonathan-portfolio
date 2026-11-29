@@ -250,6 +250,11 @@ export const projects: Project[] = [
     status: "live",
     url: "https://bastetfigures.com",
     colors: ["#c9a24a", "#3a2a05", "#c9a24a"],
+    media: {
+      type: "video",
+      src: "/media/projects/bastet.mp4",
+      poster: "/media/projects/bastet.jpg",
+    },
   },
   {
     slug: "bedroom-radio",
@@ -259,6 +264,11 @@ export const projects: Project[] = [
     status: "live",
     url: "https://bedroom-radio.vercel.app/",
     colors: ["#ff4d8d", "#2a0b2a", "#ffb34d"],
+    media: {
+      type: "video",
+      src: "/media/projects/bedroom-radio.mp4",
+      poster: "/media/projects/bedroom-radio.jpg",
+    },
   },
   {
     slug: "amai-takahashi",
@@ -268,6 +278,11 @@ export const projects: Project[] = [
     status: "live",
     url: "https://amaitakahashi.com",
     colors: ["#b38cff", "#1b1640", "#ff8cd9"],
+    media: {
+      type: "video",
+      src: "/media/projects/amai-takahashi.mp4",
+      poster: "/media/projects/amai-takahashi.jpg",
+    },
   },
   {
     slug: "gta-rp",
