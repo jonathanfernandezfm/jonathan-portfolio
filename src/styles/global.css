@@ -4,8 +4,8 @@
 
 /* Light theme (default): white and Finnish-flag blue. */
 @theme {
-  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-atkinson);
+  --font-display: var(--font-bricolage);
 
   --color-bg: #f6f7f9;
   --color-panel: #eceff4;
