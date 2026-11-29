@@ -22,6 +22,10 @@ const byLuminance = [...colors].sort((a, b) => luminance(a) - luminance(b));
 const background = byLuminance[0];
 const foreground = byLuminance[byLuminance.length - 1];
 const domain = project.url ? new URL(project.url).hostname.replace(/^www\./, "") : undefined;
+
+// Cards play a small 640px loop ("<name>-preview.mp4" next to the full video) so several
+// can decode at once while scrolling. The dialog plays the full-size file.
+const previewSrc = media?.type === "video" ? media.src.replace(/\.mp4$/, "-preview.mp4") : undefined;
 ---
 
 {
@@ -30,7 +34,7 @@ const domain = project.url ? new URL(project.url).hostname.replace(/^www\./, "")
       <video
         data-preview-video
         class="absolute inset-0 size-full object-cover"
-        src={media.src}
+        src={previewSrc}
         poster={media.poster}
         muted
         loop

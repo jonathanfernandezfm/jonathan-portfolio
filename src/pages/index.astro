@@ -317,12 +317,21 @@ const status = [
   });
 
   // Project cards: autoplay the preview loop while it is on screen, open the demo dialog on click.
+  // Playback starts after a short delay so cards scrolled straight past never start decoding.
+  const pendingPlay = new WeakMap<HTMLVideoElement, number>();
   const previewObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) void video.play().catch(() => {});
-        else video.pause();
+        window.clearTimeout(pendingPlay.get(video));
+        if (entry.isIntersecting) {
+          pendingPlay.set(
+            video,
+            window.setTimeout(() => void video.play().catch(() => {}), 250),
+          );
+        } else {
+          video.pause();
+        }
       }
     },
     { threshold: 0.25 },
