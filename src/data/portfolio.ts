@@ -27,7 +27,7 @@ export const about = {
       role: "Senior full-stack engineer",
       period: "2022 – now",
       current: true,
-      text: "I led the TypeScript and React work on a big redesign of the product UI, from the component architecture to production. I worked with the design team on the specs and checked the result with usage data and customer feedback. I also maintain and extend core backend and frontend systems as more customers come in.",
+      text: "I led the frontend work on a big redesign of the product UI: a component-based TypeScript single-page app, from the architecture and shared component library to production. I worked with the design team on the specs and checked the result with usage data and customer feedback. I also maintain and extend core backend and frontend systems as more customers come in.",
     },
     {
       company: "Valannia",
