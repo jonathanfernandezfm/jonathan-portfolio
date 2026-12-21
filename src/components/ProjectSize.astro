@@ -1,0 +1,18 @@
+---
+import type { Project } from "../data/portfolio";
+
+interface Props {
+  size: Project["size"];
+}
+const { size } = Astro.props;
+const levels = { Small: 1, Medium: 2, Large: 3 };
+---
+
+<span class="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-dim">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+    {[5, 9, 13].map((height, i) => (
+      <rect x={1 + i * 5} y={15 - height} width="3.5" height={height} rx="1" opacity={i < levels[size] ? 1 : 0.25} />
+    ))}
+  </svg>
+  <span><span class="sr-only">Estimated project size: </span>{size} scope</span>
+</span>

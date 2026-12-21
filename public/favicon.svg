@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .bg { fill: #f6f7f9; }
-    .letters { fill: #002f6c; }
-    .accent { fill: #002f6c; }
+    svg { color: #1b47b8; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #15171c; }
-      .letters { fill: #eeede8; }
-      .accent { fill: #f2cf5b; }
+      svg { color: #9cbbff; }
     }
   </style>
-  <rect class="bg" width="64" height="64" rx="8"/>
-  <text class="letters" font-family="Georgia, serif" font-weight="400" font-style="italic" font-size="30" text-anchor="middle" x="32" y="40" letter-spacing="-2">jfm</text>
-  <rect class="accent" x="14" y="50" width="36" height="2" rx="1"/>
+  <circle cx="39" cy="9" r="6" fill="currentColor"/>
+  <path d="M22 30Q30 22 36 21C31 36 25 57 13 57C-6 57 38 36 55 21"
+        fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

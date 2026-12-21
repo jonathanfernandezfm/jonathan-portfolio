@@ -1,0 +1,9 @@
+---
+interface Props {
+  text: string;
+}
+// Only paired **emphasis** is supported. Astro escapes every segment.
+const parts = Astro.props.text.split(/\*\*(.+?)\*\*/);
+---
+
+<p>{parts.map((part, i) => i % 2 ? <strong class="text-ink">{part}</strong> : part)}</p>

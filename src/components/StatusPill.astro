@@ -9,9 +9,10 @@ const isLive = Astro.props.status === "live";
 
 <span
   class:list={[
-    "shrink-0 text-sm",
+    "inline-flex shrink-0 items-center gap-2 text-sm",
     isLive ? "text-available" : "text-dim",
   ]}
 >
+  <span class:list={["size-1.5 rounded-full border border-current", isLive && "bg-current"]} aria-hidden="true"></span>
   {isLive ? "Live" : "Offline"}
 </span>

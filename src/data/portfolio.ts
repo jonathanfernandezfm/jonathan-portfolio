@@ -20,8 +20,9 @@ export const personal = {
 
 export const about = {
   paragraphs: [
-    "I've been building web products for over seven years: mostly TypeScript and React on the frontend, Node.js, Java and PostgreSQL on the backend, and the cloud and CI/CD setup needed to ship fast.",
-    "What I enjoy most is owning a problem from start to finish. Understand what people actually need, build it, put it in production, and then check whether it really helped. I also work well under pressure: a tight deadline or a problem in production is often where I do my best work.",
+    "I build web products with **TypeScript and React** on the frontend and **Node.js, Java and PostgreSQL** on the backend. I also set up the cloud infrastructure and CI/CD pipelines that ship them.",
+    "I like **owning a problem from start to finish**. I find out what people need, build it, ship it and check whether it helped.",
+    "I often do my best work under pressure, whether it’s a tight deadline or a problem in production.",
     "Outside work I play video games, ride my motorbike, and keep tweaking UIs until they feel right.",
   ],
   career: [
@@ -31,9 +32,9 @@ export const about = {
       period: "2022 – now",
       current: true,
       text: [
-        "I was one of the main developers on a big redesign of the product UI, a component-based TypeScript single-page app, from the architecture to production. I worked with the design team on the specs and checked the result with usage data and customer feedback.",
-        "Today I'm one of the people who know that UI best, and the person the team comes to with questions about it.",
-        "I also maintain and extend core backend and frontend systems as more customers come in.",
+        "I was a core developer on the **product UI redesign**, from architecture to production. We built a component-based single-page app in TypeScript.",
+        "I worked with the design team on the specs and checked the result against **usage data and customer feedback**.",
+        "Today the team comes to me with questions about that UI. I also maintain and extend core backend and frontend systems as our customer base grows.",
       ],
     },
     {
@@ -42,7 +43,8 @@ export const about = {
       period: "2024 – now, side project",
       current: true,
       text: [
-        "I built the CI/CD pipeline from scratch: a release went from about an hour to 5–10 minutes, so we ship several times a day instead of once a week. I also designed and built the web app and led the team working on it and on an internal SDK.",
+        "I built a CI/CD pipeline that cut release time **from about an hour to 5–10 minutes**. We now ship several times a day instead of once a week.",
+        "I designed and built the web app and **led the team** working on it and an internal SDK.",
         "These days my role has moved more towards consulting and DevOps: advising on technical decisions and keeping the infrastructure and delivery running smoothly.",
       ],
     },
@@ -52,7 +54,7 @@ export const about = {
       period: "2024 – now",
       current: true,
       text: [
-        "Websites, landing pages and online stores, built and running in production. I work directly with the client, agree on the scope together and ship without a project manager in between. Most of my clients came back for more work.",
+        "Websites, landing pages and online stores, built and running in production. I work directly with the client, agree on the scope together and ship without a project manager in between. **Most of my clients came back** for more work.",
       ],
     },
     {
@@ -61,8 +63,9 @@ export const about = {
       period: "2026 – now, freelance",
       current: true,
       text: [
-        "Bulkamancer releases new 3D figure files every month for its subscribers. I built the web app that delivers them, bringing Patreon, Boosty, MyMiniFactory and Cults3D together in one place.",
-        "Behind the site, where subscribers browse their library and upcoming releases, there's a system to manage and announce releases, an entitlement engine that decides what each subscriber can download, and a large admin panel for the library, releases and background workers. I also built a painting contest run end to end by a Discord bot, and the infrastructure on Cloudflare with staging, production and email, plus Dokploy for the admin panel.",
+        "Bulkamancer releases new 3D figure files every month for its subscribers. I built the web app that delivers them, bringing **four platforms** together: Patreon, Boosty, MyMiniFactory and Cults3D.",
+        "Subscribers browse their library and upcoming releases. An **entitlement engine** controls downloads. The studio manages the library, releases, announcements and background workers through an admin panel.",
+        "I also built a Discord bot that runs the painting contest. I set up staging, production and email on Cloudflare and deployed the admin panel with Dokploy.",
       ],
     },
     {
@@ -72,7 +75,7 @@ export const about = {
       current: false,
       summary: "Cloud integrations for an enterprise client that were later sold as a product add-on.",
       text: [
-        "I replaced a Belgian enterprise client's manual data processes with automated integrations across Google Cloud and Microsoft Azure. It worked well enough that it was later sold as a product add-on.",
+        "I replaced a Belgian enterprise client's manual data processes with automated integrations across Google Cloud and Microsoft Azure. The integrations were later **sold as a product add-on**.",
         "I also built a self-service portal for their customers.",
       ],
     },
@@ -93,7 +96,7 @@ export const abilities: Ability[] = [
   {
     title: "Software factory",
     label: "In progress",
-    text: "I'm building a set of AI agents that take a request from the idea to a reviewed pull request. I use it on my own projects every day, and the goal is that I only step in where my judgement matters.",
+    text: "I'm building a set of AI agents that take a request from **idea to reviewed pull request**. I use it on my own projects every day, and the goal is that I only step in where my judgement matters.",
   },
   {
     title: "My own T3 fork",
@@ -116,7 +119,7 @@ export const abilities: Ability[] = [
   },
   {
     title: "Riding the AI wave",
-    text: "AI tooling changes every week, and I like being early. I put new models and tools to work on real projects, keep what earns its place and drop what doesn't.",
+    text: "AI tooling changes every week, and I like being early. I test new models and tools on **real projects**, keep what earns its place and drop what doesn't.",
   },
 ];
 
@@ -135,6 +138,8 @@ export type Project = {
   title: string;
   tagline: string;
   description: string;
+  /** Estimated feature scope, independent of staffing and budget. */
+  size: "Small" | "Medium" | "Large";
   status: "live" | "offline";
   url?: string;
   /** Fallback colors for the card when there is no media yet. */
@@ -147,6 +152,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "bulkamancer",
+    size: "Large",
     title: "Bulkamancer",
     tagline: "3D figure library",
     description:
@@ -163,6 +169,7 @@ export const projects: Project[] = [
   },
   {
     slug: "detail-apex",
+    size: "Small",
     title: "Detail Apex",
     tagline: "Car detailing landing page",
     description: "Landing page for a car detailing company from Kuopio.",
@@ -173,6 +180,7 @@ export const projects: Project[] = [
   },
   {
     slug: "el-barril",
+    size: "Small",
     title: "El Barril",
     tagline: "Tapas bar website",
     description:
@@ -188,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     slug: "valannia",
+    size: "Large",
     title: "Valannia",
     tagline: "Web game platform",
     description:
@@ -202,17 +211,19 @@ export const projects: Project[] = [
   },
   {
     slug: "avaworld",
+    size: "Medium",
     title: "Avaworld",
     tagline: "Albion Online companion",
     description:
       "Windows second-screen companion for Albion Online: when you enter an Avalonian Road, it shows that road's map, exits, chests and resources within about a second.",
     status: "live",
-    url: "https://github.com/jonathanfernandezfm/avaworld-releases/releases/latest",
+    url: "https://avalonian.world",
     colors: ["#1ab2ff", "#0b1a2a", "#ffb31a"],
     media: { type: "video", src: "/media/projects/avaworld.mp4", poster: "/media/projects/avaworld.jpg" },
   },
   {
     slug: "merge",
+    size: "Large",
     title: "Merge",
     tagline: "My own T3 fork",
     description:
@@ -229,6 +240,7 @@ export const projects: Project[] = [
   },
   {
     slug: "amai-takahashi",
+    size: "Small",
     title: "Amai Takahashi",
     tagline: "3D sculptor portfolio",
     description: "Portfolio for a 3D digital sculptor, showcasing designs made for 3D printing.",
@@ -243,6 +255,7 @@ export const projects: Project[] = [
   },
   {
     slug: "s3dock",
+    size: "Medium",
     title: "S3Dock",
     tagline: "Drive-like S3 client",
     description:
@@ -258,6 +271,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pledgy",
+    size: "Medium",
     title: "Pledgy",
     tagline: "Patreon content delivery",
     description:
@@ -268,6 +282,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bastet",
+    size: "Small",
     title: "Bastet",
     tagline: "Themed landing page",
     description: "Egyptian-themed landing page for a 3D sculpt creator on Patreon.",
@@ -281,6 +296,7 @@ export const projects: Project[] = [
   },
   {
     slug: "bedroom-radio",
+    size: "Medium",
     title: "Bedroom Radio",
     tagline: "Music for emerging artists",
     description: "Music platform that gives visibility to emerging Hispanic artists, with playlist streaming.",
@@ -294,6 +310,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gta-rp",
+    size: "Medium",
     title: "GTA V RP",
     tagline: "In-game React UI",
     description:
@@ -313,4 +330,4 @@ export const socials = [
   { name: "LinkedIn", url: "https://www.linkedin.com/in/jonathanfernandezfm/" },
   { name: "X", url: "https://twitter.com/JonathanFdezM" },
   { name: "Instagram", url: "https://www.instagram.com/jonathanfdez_poak/" },
-];
+] as const;

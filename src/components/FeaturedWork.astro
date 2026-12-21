@@ -1,5 +1,7 @@
 ---
 import { projects } from "../data/portfolio";
+import ProjectSize from "./ProjectSize.astro";
+import Icon from "./Icon.astro";
 
 const selections = [
   { slug: "merge", caption: "Coding agent workspace" },
@@ -19,6 +21,7 @@ const selections = [
       <button
         type="button"
         data-feature
+        aria-haspopup="dialog"
         data-open-project={project.slug}
         hidden={index !== 0}
         class="group w-full text-left"
@@ -27,19 +30,21 @@ const selections = [
           <img src={image} alt="" width="1440" height="900" loading={index ? "lazy" : "eager"} />
         </span>
         <span class="caption">
-          <strong class="text-lg tracking-tight group-hover:underline underline-offset-4">{project.title}</strong>
-          <span class="text-sm text-dim">{caption}</span>
+          <strong class="text-xl tracking-tight group-hover:underline underline-offset-4">{project.title}</strong>
+          <ProjectSize size={project.size} />
+          <span class="w-full text-sm text-body">{caption}</span>
           <span class="sr-only">View details, project {index + 1} of {selections.length}</span>
         </span>
       </button>
     ))}
   </div>
-  <div class="absolute bottom-0 right-0 flex gap-2">
+  <div class="controls">
+    <span aria-hidden="true" class="mr-3 hidden text-sm text-dim tabular-nums lg:inline">
+      <span data-position class="font-bold text-ink">1</span> / {selections.length}
+    </span>
     {["Previous", "Next"].map((direction, i) => (
       <button type="button" class="step" data-step={i ? 1 : -1} aria-label={`${direction} featured project`}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d={i ? "M4 12h16m-7-7 7 7-7 7" : "M20 12H4m7-7-7 7 7 7"} />
-        </svg>
+        <Icon name={i ? "next" : "previous"} size={20} />
       </button>
     ))}
   </div>
@@ -59,22 +64,38 @@ const selections = [
     background: #2547ab url("/signal.svg") center / cover;
   }
   img {
-    width: 83%;
+    width: 90%;
     height: auto;
     border-radius: 0.45rem;
     box-shadow: 0 2rem 3rem -1rem #001044a6, 0 0 0 1px #ffffff38;
     transition: transform 300ms ease;
   }
-  button:hover img { transform: translateY(-4px); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    button:hover img { transform: translateY(-4px); }
+  }
   .caption {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 0.75rem;
+    align-items: center;
+    gap: 0.125rem 0.875rem;
     margin-top: 1rem;
-    padding-right: 6rem;
-    min-height: 2.75rem;
-    align-content: center;
+    padding-right: 6.5rem;
+  }
+  .controls {
+    position: absolute;
+    bottom: 0.125rem;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  @media (min-width: 64rem) {
+    .caption { padding-right: 10rem; }
+  }
+  @media (max-width: 28rem) {
+    .caption { padding: 0; }
+    .caption > :first-child { width: 100%; }
+    .controls { bottom: 1.5rem; }
   }
   .step {
     display: grid;
@@ -89,12 +110,14 @@ const selections = [
 
 <script>
   const slides = [...document.querySelectorAll<HTMLButtonElement>("[data-feature]")];
+  const position = document.querySelector("[data-position]");
   let selected = 0;
   for (const control of document.querySelectorAll<HTMLButtonElement>("[data-step]")) {
     control.addEventListener("click", () => {
       slides[selected].hidden = true;
       selected = (selected + Number(control.dataset.step) + slides.length) % slides.length;
       slides[selected].hidden = false;
+      if (position) position.textContent = String(selected + 1);
     });
   }
 </script>

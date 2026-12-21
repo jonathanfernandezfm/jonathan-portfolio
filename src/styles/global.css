@@ -73,10 +73,18 @@ button, summary { cursor: pointer; }
 }
 
 .wordmark {
-  font: italic 2.25rem/1 var(--font-display);
-  letter-spacing: -0.09em;
   color: var(--color-accent);
-  padding: 0 0.1em 0.1em;
+  width: clamp(2.75rem, 13vw, 4.75rem);
+}
+
+.wordmark svg { width: 100%; }
+
+p { text-wrap: pretty; }
+
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 nav a, footer a { text-underline-offset: 0.3em; }

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FeaturedWork from "../components/FeaturedWork.astro";
+import Icon from "../components/Icon.astro";
+import Prose from "../components/Prose.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectDialog from "../components/ProjectDialog.astro";
 import { personal, about, abilities, projects, socials } from "../data/portfolio";
@@ -23,19 +25,20 @@ const github = socials.find((s) => s.name === "GitHub");
         </h1>
         <p class="mt-6 text-xl tracking-tight text-accent sm:text-2xl">{personal.role}</p>
         <p class="mt-3 max-w-[42ch] text-lg leading-relaxed text-body">
-          {yearsBuilding}+ years building full-stack software. I work on web UI and core systems at {personal.employer},
-          build products for clients, and develop AI tools for engineers.
+          <strong class="text-ink">{yearsBuilding}+ years</strong> building full-stack software. I work on web UI
+          and core systems at <strong class="text-ink">{personal.employer}</strong>, build products for clients,
+          and develop AI tools for engineers.
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-4 sm:gap-x-7">
+        <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4 lg:gap-7">
           <a class="flex items-center gap-3 rounded-md bg-accent px-5 py-3 font-bold text-on-accent hover:bg-accent-soft" href={`mailto:${personal.email}`}>
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <rect x="2" y="4.5" width="20" height="15" rx="2" />
-              <path d="m3 6 9 7 9-7" />
-            </svg>
+            <Icon name="mail" size={20} />
             Email me
           </a>
           {socials.slice(0, 2).map((social) => (
-            <a href={social.url} class="font-bold underline-offset-4 hover:underline">{social.name}</a>
+            <a href={social.url} class="with-icon min-h-11 min-w-11 justify-center font-bold underline-offset-4 hover:underline">
+              <Icon name={social.name} size={21} />
+              <span class="sr-only min-[460px]:not-sr-only">{social.name}</span>
+            </a>
           ))}
         </div>
       </div>
@@ -45,7 +48,9 @@ const github = socials.find((s) => s.name === "GitHub");
     <section id="who" class="chapter split">
       <div>
         <h2>Experience</h2>
-        <p class="mt-5 max-w-sm leading-relaxed text-body">{about.paragraphs[0]}</p>
+        <div class="mt-5 max-w-[36ch] leading-relaxed text-body">
+          <Prose text={about.paragraphs[0]} />
+        </div>
       </div>
       <div>
         <ol class="divide-y divide-line">
@@ -60,12 +65,12 @@ const github = socials.find((s) => s.name === "GitHub");
                     </span>
                     <span class="mt-1 block text-body">{job.role}</span>
                   </span>
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                    <path d="M2 10h16" /><path d="M10 2v16" class="group-open:hidden" />
-                  </svg>
+                  <span class="text-dim group-open:rotate-180 group-hover:text-accent">
+                    <Icon name="chevron" size={20} />
+                  </span>
                 </summary>
-                <div class="mt-4 max-w-[68ch] space-y-3 leading-relaxed text-body">
-                  {job.text.map((paragraph) => <p>{paragraph}</p>)}
+                <div class="mt-4 max-w-[62ch] space-y-3 leading-relaxed text-body">
+                  {job.text.map((paragraph) => <Prose text={paragraph} />)}
                 </div>
               </details>
               {job.summary && <p class="mt-2 text-dim">{job.summary}</p>}
@@ -77,10 +82,13 @@ const github = socials.find((s) => s.name === "GitHub");
     </section>
 
     <section id="built" class="chapter">
-      <div class="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
         <h2>Project archive</h2>
-        {github && <a class="link" href={github.url}>More on GitHub ↗</a>}
+        {github && <a class="link with-icon" href={github.url}>More on GitHub <Icon name="external" size={16} /></a>}
       </div>
+      <p class="mt-4 mb-9 max-w-[76ch] text-body">
+        Sizes reflect estimated feature scope, from single-page sites to platforms with multiple systems.
+      </p>
       <div class="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
@@ -90,7 +98,7 @@ const github = socials.find((s) => s.name === "GitHub");
       <div>
         <h2>How I work</h2>
         <div class="mt-5 max-w-sm space-y-4 leading-relaxed text-body">
-          {about.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+          {about.paragraphs.slice(1).map((paragraph) => <Prose text={paragraph} />)}
         </div>
       </div>
       <div class="grid gap-8 sm:grid-cols-2">
@@ -98,8 +106,8 @@ const github = socials.find((s) => s.name === "GitHub");
           <article>
             <h3 class="text-xl font-bold tracking-tight">{ability.title}</h3>
             {ability.label && <p class="mt-1 text-sm text-accent">{ability.label}</p>}
-            <p class="mt-3 leading-relaxed text-body">{ability.text}</p>
-            {ability.link && <a class="link mt-3 inline-block" href={ability.link.url}>{ability.link.label} ↗</a>}
+            <div class="mt-3 leading-relaxed text-body"><Prose text={ability.text} /></div>
+            {ability.link && <a class="link with-icon mt-3" href={ability.link.url}>{ability.link.label} <Icon name="external" size={16} /></a>}
           </article>
         ))}
       </div>
@@ -111,20 +119,21 @@ const github = socials.find((s) => s.name === "GitHub");
         <p class="text-lg text-body">Open to freelance projects and conversations about engineering and AI tools.</p>
         <div class="mt-5 flex flex-wrap items-center gap-4">
           <a class="break-all text-lg text-accent hover:underline sm:text-2xl" href={`mailto:${personal.email}`}>{personal.email}</a>
-          <button type="button" data-copy-email={personal.email} class="rounded-md border border-line px-4 py-2 hover:border-ink">
+          <button type="button" data-copy-email={personal.email} class="with-icon rounded-md border border-line px-4 py-2 hover:border-ink">
+            <Icon name="copy" size={17} />
             <span data-copy-label>Copy</span>
           </button>
         </div>
         <span data-copy-status role="status" class="text-sm text-dim"></span>
         <ul class="mt-8 flex flex-wrap gap-6">
-          {socials.map((s) => <li><a href={s.url} class="link">{s.name}</a></li>)}
+          {socials.map((s) => <li><a href={s.url} class="link with-icon"><Icon name={s.name} size={20} />{s.name}</a></li>)}
         </ul>
       </div>
     </section>
   </main>
   <footer class="shell flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-dim">
     <span>© {year} {personal.name}</span>
-    <a href="#home">Back to top ↑</a>
+    <a class="with-icon" href="#home">Back to top <Icon name="top" size={16} /></a>
   </footer>
 
   {projects.map((project) => <ProjectDialog project={project} />)}
