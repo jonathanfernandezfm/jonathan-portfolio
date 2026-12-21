@@ -18,15 +18,15 @@
 }
 
 [data-theme="dark"] {
-  --color-bg: #101725;
-  --color-surface: #182336;
-  --color-line: #39475c;
-  --color-ink: #f0f4fc;
-  --color-body: #c4cfdf;
-  --color-dim: #a7b6cd;
-  --color-accent: #9cbbff;
-  --color-accent-soft: #bfd2ff;
-  --color-on-accent: #101725;
+  --color-bg: #0c0c0d;
+  --color-surface: #18181a;
+  --color-line: #39393d;
+  --color-ink: #f6f6f5;
+  --color-body: #cdcdcf;
+  --color-dim: #aaaab0;
+  --color-accent: #9dded6;
+  --color-accent-soft: #c1eee8;
+  --color-on-accent: #0c0c0d;
   --color-available: #7bdcbb;
   color-scheme: dark;
 }
@@ -98,6 +98,10 @@ h2 {
 dialog::backdrop {
   background: rgb(5 12 27 / 0.75);
   backdrop-filter: blur(6px);
+}
+
+[data-theme="dark"] dialog::backdrop {
+  background: rgb(0 0 0 / 0.75);
 }
 
 summary::-webkit-details-marker { display: none; }
