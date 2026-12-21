@@ -94,8 +94,8 @@ const jsonLd = {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101725" media="(prefers-color-scheme: dark)" />
 
     <!-- Apply the saved or system theme before first paint to avoid a flash. -->
     <script is:inline>
@@ -111,13 +111,24 @@ const jsonLd = {
       })();
     </script>
 
-    <Font cssVariable="--font-bricolage" preload />
     <Font cssVariable="--font-atkinson" preload={[{ weight: "400", style: "normal" }]} />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <ThemeToggle />
+    <a class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-4" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="shell flex min-h-17 items-center justify-between gap-2 sm:min-h-20">
+        <a class="wordmark" href="/#home" aria-label={`${personal.name} home`}>jfm</a>
+        <nav class="flex items-center gap-2 text-sm min-[360px]:gap-4 sm:gap-[3vw] sm:text-base" aria-label="Portfolio">
+          <a href="/#who">Experience</a>
+          <a href="/#built">Work</a>
+          <a class="hidden sm:inline" href="/#do">Approach</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+        <ThemeToggle />
+      </div>
+    </header>
     <slot />
   </body>
 </html>

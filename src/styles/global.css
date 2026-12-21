@@ -2,55 +2,55 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Light theme (default): white and Finnish-flag blue. */
 @theme {
   --font-sans: var(--font-atkinson);
-  --font-display: var(--font-bricolage);
-
-  --color-bg: #f6f7f9;
-  --color-panel: #eceff4;
+  --font-display: Georgia, "Times New Roman", serif;
+  --color-bg: #f8f9fc;
   --color-surface: #ffffff;
-  --color-line: #d9dee6;
-  --color-ink: #10182a;
-  --color-body: #3a4252;
-  --color-dim: #586174;
-  --color-mute: #667086;
-  --color-accent: #002f6c;
-  --color-accent-soft: #1d4f91;
+  --color-line: #cbd3df;
+  --color-ink: #12223e;
+  --color-body: #374760;
+  --color-dim: #53627a;
+  --color-accent: #1b47b8;
+  --color-accent-soft: #11378f;
   --color-on-accent: #ffffff;
+  --color-available: #157259;
 }
 
-/* Dark theme: graphite and signal yellow. */
 [data-theme="dark"] {
-  --color-bg: #15171c;
-  --color-panel: #101216;
-  --color-surface: #1d2027;
-  --color-line: #2b2f38;
-  --color-ink: #eeede8;
-  --color-body: #c4c3bc;
-  --color-dim: #a3a7b0;
-  --color-mute: #8e939e;
-  --color-accent: #f2cf5b;
-  --color-accent-soft: #f7dd85;
-  --color-on-accent: #15171c;
+  --color-bg: #101725;
+  --color-surface: #182336;
+  --color-line: #39475c;
+  --color-ink: #f0f4fc;
+  --color-body: #c4cfdf;
+  --color-dim: #a7b6cd;
+  --color-accent: #9cbbff;
+  --color-accent-soft: #bfd2ff;
+  --color-on-accent: #101725;
+  --color-available: #7bdcbb;
   color-scheme: dark;
 }
 
 html {
   background: var(--color-bg);
   color: var(--color-ink);
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
+
+html:has(dialog[open]) { overflow: hidden; }
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-bg);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
+button, summary { cursor: pointer; }
+
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
 ::selection {
@@ -58,148 +58,46 @@ body {
   color: var(--color-on-accent);
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-line);
-  border-radius: 3px;
+.shell {
+  width: min(89%, 78rem);
+  margin-inline: auto;
 }
 
-/* Launcher menu item: racing-style diagonal slab that sweeps in from the left */
-.menu-item {
-  --menu-slant: 0.9rem;
-  isolation: isolate;
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--color-bg) 95%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--color-line);
 }
-.menu-label {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.menu-item::before {
-  content: "";
-  position: absolute;
-  inset: 0.15rem 0 0.15rem -1.25rem;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    var(--color-accent) 0 60%,
-    color-mix(in srgb, var(--color-accent) 40%, transparent) 85%,
-    transparent
-  );
-  /* Parallelogram: the left edge is a full diagonal, never a vertical cut */
-  clip-path: polygon(var(--menu-slant) 0, var(--menu-slant) 0, 0 100%, 0 100%);
-  transition: clip-path 0.3s cubic-bezier(0.3, 0.9, 0.3, 1);
-}
-.menu-item::after {
-  content: "";
-  position: absolute;
-  left: -1.25rem;
-  right: 20%;
-  bottom: -0.2rem;
-  height: 3px;
-  z-index: -1;
-  background: linear-gradient(90deg, var(--color-accent-soft), transparent);
-  transform: skewX(-30deg) scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s 0.08s;
-}
-/* Three thin speed stripes. They use the same --menu-slant as the slab,
-   so both diagonals stay parallel at any item height. */
-.menu-stripes {
-  --s: var(--menu-slant);
-  position: absolute;
-  left: calc(-1.25rem - 21px);
-  top: 0.15rem;
-  bottom: 0.15rem;
-  width: calc(var(--s) + 17px);
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--color-accent) 30%, transparent),
-    var(--color-accent)
-  );
-  clip-path: polygon(
-    var(--s) 0, calc(var(--s) + 3px) 0, 3px 100%, 0 100%, var(--s) 0,
-    calc(var(--s) + 7px) 0, calc(var(--s) + 10px) 0, 10px 100%, 7px 100%, calc(var(--s) + 7px) 0,
-    calc(var(--s) + 14px) 0, calc(var(--s) + 17px) 0, 17px 100%, 14px 100%, calc(var(--s) + 14px) 0
-  );
-  opacity: 0;
-  transform: translateX(-1rem);
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
-}
-.menu-item .keycap {
-  transform: skewX(-12deg);
-}
-.menu-item[aria-current="location"] {
-  color: var(--color-on-accent);
-}
-.menu-item[aria-current="location"]::before {
-  clip-path: polygon(var(--menu-slant) 0, 100% 0, 100% 100%, 0 100%);
-}
-.menu-item[aria-current="location"]::after {
-  transform: skewX(-30deg) scaleX(1);
-}
-.menu-item[aria-current="location"] .menu-stripes {
-  opacity: 1;
-  transform: none;
-}
-.menu-item[aria-current="location"] .keycap {
+
+.wordmark {
+  font: italic 2.25rem/1 var(--font-display);
+  letter-spacing: -0.09em;
   color: var(--color-accent);
-  background: var(--color-on-accent);
-  border-color: var(--color-on-accent);
-}
-@media (prefers-reduced-motion: reduce) {
-  .menu-item::before,
-  .menu-item::after,
-  .menu-stripes {
-    transition: none;
-  }
-}
-.menu-item.is-pressed .keycap {
-  transform: translateY(2px) skewX(-12deg);
-  border-bottom-width: 1px;
+  padding: 0 0.1em 0.1em;
 }
 
-/* Mobile bottom bar: the active item gets the same slanted slab as the launcher */
-.bar-item::before {
-  content: "";
-  position: absolute;
-  inset: 0.375rem 0.125rem;
-  z-index: -1;
-  background: var(--color-accent);
-  clip-path: polygon(0.6rem 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.bar-item[aria-current="location"] {
-  color: var(--color-on-accent);
-}
-.bar-item[aria-current="location"]::before {
-  opacity: 1;
+nav a, footer a { text-underline-offset: 0.3em; }
+nav a:hover, footer a:hover { text-decoration: underline; }
+
+h2 {
+  font: 400 clamp(2.5rem, 4vw, 3.75rem)/1.08 var(--font-display);
+  letter-spacing: -0.055em;
 }
 
 dialog::backdrop {
-  background: rgb(5 6 12 / 0.8);
-  backdrop-filter: blur(4px);
+  background: rgb(5 12 27 / 0.75);
+  backdrop-filter: blur(6px);
 }
 
+summary::-webkit-details-marker { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Past jobs: hide the default disclosure marker (Safari needs the prefixed one) */
-.job > summary::-webkit-details-marker {
-  display: none;
 }

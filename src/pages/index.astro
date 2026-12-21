@@ -1,345 +1,178 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import LauncherMenu from "../components/LauncherMenu.astro";
-import SectionHeading from "../components/SectionHeading.astro";
+import FeaturedWork from "../components/FeaturedWork.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProjectDialog from "../components/ProjectDialog.astro";
 import { personal, about, abilities, projects, socials } from "../data/portfolio";
 
-// Recomputed on every build, so the number never goes stale.
-const yearsBuilding = new Date().getFullYear() - personal.buildingSince;
-
 const year = new Date().getFullYear();
-
-const githubUrl = socials.find((s) => s.name === "GitHub")?.url;
-
-const status = [
-  { strong: `${yearsBuilding}+ years`, rest: `building software, since ${personal.buildingSince}` },
-  { strong: `Building at ${personal.employer}`, rest: "on web UI and core systems" },
-  { strong: "Freelancing", rest: "on websites and business apps" },
-];
+const yearsBuilding = year - personal.buildingSince;
+const github = socials.find((s) => s.name === "GitHub");
 ---
 
 <BaseLayout>
-  <div class="lg:grid lg:h-screen lg:grid-cols-[30%_70%] lg:overflow-hidden">
-    <LauncherMenu />
-
-    <main id="content" class="relative px-6 pt-16 pb-28 md:px-12 lg:h-screen lg:overflow-y-auto lg:px-[clamp(2rem,4vw,5rem)] lg:pb-16">
-      <div class="mx-auto max-w-5xl">
-        <section id="home" data-section class="mb-28 scroll-mt-10 lg:pt-[12vh]">
-          <h1 class="font-display text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] font-extrabold tracking-tight">
-            {personal.firstName}<br />{personal.lastName}
-          </h1>
-          <p class="mt-5 mb-4 text-lg font-bold text-accent md:text-xl">
-            {personal.role}
-          </p>
-          <p class="max-w-2xl text-lg leading-relaxed text-body">{personal.pitch}</p>
-          <ul class="mt-8 max-w-2xl space-y-2 text-base md:text-lg">
-            {
-              status.map((s) => (
-                <li class="flex items-baseline gap-3">
-                  <span class="size-2 shrink-0 -translate-y-0.5 rounded-full bg-accent" aria-hidden="true" />
-                  <span>
-                    <strong class="font-bold text-ink">{s.strong}</strong> <span class="text-dim">{s.rest}</span>
-                  </span>
-                </li>
-              ))
-            }
-            <li class="flex items-baseline gap-3">
-              <span class="size-2 shrink-0 -translate-y-0.5 rounded-full bg-accent" aria-hidden="true" />
-              <span>
-                <strong class="font-bold text-ink">Open to new projects</strong>{" "}
-                <a href={`mailto:${personal.email}`} class="font-semibold text-accent underline-offset-4 hover:underline">
-                  Email me →
-                </a>
-              </span>
-            </li>
-          </ul>
-        </section>
-
-        <section id="who" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading title="Who I am" />
-          <div class="max-w-2xl space-y-4 text-lg leading-relaxed text-body">
-            {about.paragraphs.map((p) => <p>{p}</p>)}
-          </div>
-          <h3 class="mt-12 mb-2 font-display text-2xl font-extrabold">Where I've worked</h3>
-          <ol class="divide-y divide-line border-y border-line">
-            {
-              about.career.map((c) => {
-                const header = (
-                  <>
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <span class="font-display text-2xl font-extrabold">{c.company}</span>
-                      <span class:list={["text-sm", c.current ? "font-bold text-accent" : "text-dim"]}>{c.period}</span>
-                    </div>
-                    <p class="text-sm font-semibold text-ink">{c.role}</p>
-                  </>
-                );
-                const body = (
-                  <div class="mt-2 max-w-3xl space-y-3 leading-relaxed text-body">
-                    {c.text.map((t) => (
-                      <p>{t}</p>
-                    ))}
-                  </div>
-                );
-                return (
-                  <li class="py-5">
-                    {c.current || !c.summary ? (
-                      <>
-                        {header}
-                        {body}
-                      </>
-                    ) : (
-                      <details class="job group">
-                        <summary class="cursor-pointer list-none">
-                          {header}
-                          <p class="mt-2 max-w-3xl leading-relaxed text-body">
-                            {c.summary}{" "}
-                            <span class="font-semibold whitespace-nowrap text-accent group-open:hidden">Read more</span>
-                            <span class="hidden font-semibold whitespace-nowrap text-accent group-open:inline">Show less</span>
-                          </p>
-                        </summary>
-                        {body}
-                      </details>
-                    )}
-                  </li>
-                );
-              })
-            }
-          </ol>
-          <p class="mt-5 text-sm text-dim">{about.education}</p>
-        </section>
-
-        <section id="do" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading title="What I do" />
-          <div class="grid gap-x-10 gap-y-6 md:grid-cols-2">
-            {
-              abilities.map((a) => (
-                <div>
-                  <div class="flex flex-wrap items-baseline gap-x-3">
-                    <h3 class="font-display text-2xl font-extrabold">{a.title}</h3>
-                    {a.label && <span class="text-sm text-dim">{a.label}</span>}
-                  </div>
-                  <p class="mt-1 leading-relaxed text-body">{a.text}</p>
-                  {a.link && (
-                    <a
-                      href={a.link.url}
-                      target="_blank"
-                      rel="noopener"
-                      class="mt-2 inline-block font-semibold text-accent underline-offset-4 hover:underline"
-                    >
-                      {a.link.label} ↗
-                    </a>
-                  )}
-                </div>
-              ))
-            }
-          </div>
-        </section>
-
-        <section id="built" data-section class="mb-28 scroll-mt-10">
-          <SectionHeading title="What I've built" />
-          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {projects.map((p) => <ProjectCard project={p} />)}
-          </div>
-          <p class="mt-8 max-w-2xl leading-relaxed text-body">
-            These are the ones that made it to production, a couple of them since retired. Smaller experiments, prototypes and side projects that never
-            went live are on my GitHub.
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener"
-              class="font-semibold text-accent underline-offset-4 hover:underline"
-            >
-              See more on GitHub ↗
-            </a>
-          </p>
-        </section>
-
-        <section id="contact" data-section class="flex min-h-[70vh] scroll-mt-10 flex-col">
-          <SectionHeading title="Contact" />
-          <p class="max-w-2xl text-lg text-body">Have a project in mind, or just want to talk about tools and agents? Send me an email.</p>
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <span class="mr-2 border-b-2 border-accent font-display text-xl font-extrabold break-all md:text-2xl">{personal.email}</span>
-            <button
-              type="button"
-              data-copy-email={personal.email}
-              class="cursor-pointer rounded border border-line bg-surface px-4 py-2 font-bold hover:border-ink"
-            >
-              <span data-copy-label>Copy</span>
-            </button>
-            <a href={`mailto:${personal.email}`} class="rounded bg-accent px-4 py-2 font-bold text-on-accent transition hover:bg-accent-soft">
-              Write an email
-            </a>
-          </div>
-          <span data-copy-status role="status" class="sr-only"></span>
-          <ul class="mt-8 flex flex-wrap gap-5">
-            {
-              socials.map((s) => (
-                <li>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener"
-                    class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-accent"
-                  >
-                    {s.name}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          <div class="mt-auto pt-16">
-            <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-dim">
-              <span>© {year} {personal.name}</span>
-              <a href="#home" data-back-to-top class="font-semibold underline-offset-4 hover:text-ink hover:underline">
-                Back to top<kbd class="ml-2 hidden rounded border border-line px-1.5 text-ink no-underline lg:inline">1</kbd>
-              </a>
-            </footer>
-          </div>
-        </section>
+  <main class="shell" id="content">
+    <section id="home" class="hero">
+      <div>
+        <p class="flex items-center gap-2.5 text-sm font-bold text-available">
+          <span class="size-2 rounded-full bg-current" aria-hidden="true"></span>
+          Open to new projects
+        </p>
+        <h1 class="mt-6 font-display" aria-label={personal.name}>
+          {personal.firstName}<br />{personal.lastName}
+        </h1>
+        <p class="mt-6 text-xl tracking-tight text-accent sm:text-2xl">{personal.role}</p>
+        <p class="mt-3 max-w-[42ch] text-lg leading-relaxed text-body">
+          {yearsBuilding}+ years building full-stack software. I work on web UI and core systems at {personal.employer},
+          build products for clients, and develop AI tools for engineers.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-4 sm:gap-x-7">
+          <a class="flex items-center gap-3 rounded-md bg-accent px-5 py-3 font-bold text-on-accent hover:bg-accent-soft" href={`mailto:${personal.email}`}>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="2" y="4.5" width="20" height="15" rx="2" />
+              <path d="m3 6 9 7 9-7" />
+            </svg>
+            Email me
+          </a>
+          {socials.slice(0, 2).map((social) => (
+            <a href={social.url} class="font-bold underline-offset-4 hover:underline">{social.name}</a>
+          ))}
+        </div>
       </div>
-    </main>
-  </div>
+      <FeaturedWork />
+    </section>
 
-  {projects.map((p) => <ProjectDialog project={p} />)}
+    <section id="who" class="chapter split">
+      <div>
+        <h2>Experience</h2>
+        <p class="mt-5 max-w-sm leading-relaxed text-body">{about.paragraphs[0]}</p>
+      </div>
+      <div>
+        <ol class="divide-y divide-line">
+          {about.career.map((job, i) => (
+            <li class="py-6 first:pt-0">
+              <details class="group" open={i === 0}>
+                <summary class="grid list-none grid-cols-[1fr_auto] items-center gap-4">
+                  <span>
+                    <span class="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+                      <strong class="text-2xl tracking-tight group-hover:text-accent">{job.company}</strong>
+                      <span class="text-sm text-dim">{job.period}</span>
+                    </span>
+                    <span class="mt-1 block text-body">{job.role}</span>
+                  </span>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2 10h16" /><path d="M10 2v16" class="group-open:hidden" />
+                  </svg>
+                </summary>
+                <div class="mt-4 max-w-[68ch] space-y-3 leading-relaxed text-body">
+                  {job.text.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+              </details>
+              {job.summary && <p class="mt-2 text-dim">{job.summary}</p>}
+            </li>
+          ))}
+        </ol>
+        <p class="mt-3 text-sm text-dim">{about.education}</p>
+      </div>
+    </section>
+
+    <section id="built" class="chapter">
+      <div class="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+        <h2>Project archive</h2>
+        {github && <a class="link" href={github.url}>More on GitHub ↗</a>}
+      </div>
+      <div class="grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </section>
+
+    <section id="do" class="chapter split">
+      <div>
+        <h2>How I work</h2>
+        <div class="mt-5 max-w-sm space-y-4 leading-relaxed text-body">
+          {about.paragraphs.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      <div class="grid gap-8 sm:grid-cols-2">
+        {abilities.map((ability) => (
+          <article>
+            <h3 class="text-xl font-bold tracking-tight">{ability.title}</h3>
+            {ability.label && <p class="mt-1 text-sm text-accent">{ability.label}</p>}
+            <p class="mt-3 leading-relaxed text-body">{ability.text}</p>
+            {ability.link && <a class="link mt-3 inline-block" href={ability.link.url}>{ability.link.label} ↗</a>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="contact" class="chapter split">
+      <h2>Contact</h2>
+      <div>
+        <p class="text-lg text-body">Open to freelance projects and conversations about engineering and AI tools.</p>
+        <div class="mt-5 flex flex-wrap items-center gap-4">
+          <a class="break-all text-lg text-accent hover:underline sm:text-2xl" href={`mailto:${personal.email}`}>{personal.email}</a>
+          <button type="button" data-copy-email={personal.email} class="rounded-md border border-line px-4 py-2 hover:border-ink">
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+        <span data-copy-status role="status" class="text-sm text-dim"></span>
+        <ul class="mt-8 flex flex-wrap gap-6">
+          {socials.map((s) => <li><a href={s.url} class="link">{s.name}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="shell flex flex-wrap justify-between gap-4 border-t border-line py-8 text-sm text-dim">
+    <span>© {year} {personal.name}</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  {projects.map((project) => <ProjectDialog project={project} />)}
 </BaseLayout>
 
+<style>
+  .hero, .split {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+  .hero {
+    align-items: center;
+    padding-block: clamp(3rem, 7vw, 7rem);
+  }
+  h1 {
+    font-size: clamp(2.75rem, 15vw, 6.7rem);
+    letter-spacing: -0.065em;
+    line-height: 0.96;
+  }
+  .chapter {
+    border-top: 1px solid var(--color-line);
+    padding-block: clamp(3rem, 5vw, 5rem);
+  }
+  .link {
+    color: var(--color-accent);
+    font-weight: 700;
+    text-underline-offset: 0.3em;
+  }
+  .link:hover { text-decoration: underline; }
+  @media (min-width: 56rem) {
+    .hero { grid-template-columns: 0.95fr 1.05fr; }
+    h1 { font-size: min(7.5vw, 6.7rem); }
+    .split { grid-template-columns: 1fr 2fr; }
+  }
+</style>
+
 <script>
-  const sections = [...document.querySelectorAll<HTMLElement>("[data-section]")];
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-section-link]")];
-  const desktop = window.matchMedia("(min-width: 64rem)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const main = document.getElementById("content") as HTMLElement;
-  let currentIndex = 0;
-  let activeId = sections[0]?.id ?? "";
-
-  function setActive(id: string) {
-    currentIndex = sections.findIndex((s) => s.id === id);
-    if (id === activeId) return;
-    activeId = id;
-    for (const link of links) {
-      link.setAttribute("aria-current", link.dataset.sectionLink === id ? "location" : "false");
-    }
-  }
-
-  // While a menu jump is scrolling, the menu keeps the chosen section.
-  // The lock is released once scrolling has stopped for a moment.
-  let navigating = false;
-  let unlockTimer: number | undefined;
-
-  function scheduleUnlock() {
-    window.clearTimeout(unlockTimer);
-    unlockTimer = window.setTimeout(() => (navigating = false), 150);
-  }
-
-  function goTo(index: number) {
-    const section = sections[index];
-    if (!section) return;
-    navigating = true;
-    setActive(section.id);
-    scheduleUnlock();
-    section.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
-    history.replaceState(null, "", `#${section.id}`);
-  }
-
-  // Manual scrolling: the active section is the last one whose top has passed
-  // a line at 30% of the viewport. At the very bottom, the last section wins,
-  // so short final sections can still be selected.
-  function sectionFromScroll() {
-    const atBottom = desktop.matches
-      ? main.scrollTop + main.clientHeight >= main.scrollHeight - 2
-      : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    if (atBottom) return sections[sections.length - 1];
-    const line = window.innerHeight * 0.3;
-    let current = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= line) current = section;
-    }
-    return current;
-  }
-
-  let frame = 0;
-  function onScroll() {
-    if (navigating) {
-      scheduleUnlock();
-      return;
-    }
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
-      const section = sectionFromScroll();
-      if (section) setActive(section.id);
-    });
-  }
-  main.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("scroll", onScroll, { passive: true });
-
-  for (const link of links) {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      goTo(sections.findIndex((s) => s.id === link.dataset.sectionLink));
-    });
-  }
-
-  document.querySelector("[data-back-to-top]")?.addEventListener("click", (event) => {
-    event.preventDefault();
-    goTo(0);
-  });
-
-  function pressKeycap(index: number) {
-    const link = links.find((l) => l.dataset.sectionLink === sections[index]?.id);
-    link?.classList.add("is-pressed");
-    setTimeout(() => link?.classList.remove("is-pressed"), 150);
-  }
-
-  document.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (document.querySelector("dialog[open]")) return;
-    const target = event.target as HTMLElement;
-    if (target.closest("input, textarea, select, [contenteditable]")) return;
-
-    const number = Number.parseInt(event.key, 10);
-    if (number >= 1 && number <= sections.length) {
-      goTo(number - 1);
-      pressKeycap(number - 1);
-      return;
-    }
-    // Arrow keys jump between sections only in the desktop launcher layout.
-    if (!desktop.matches) return;
-    if (event.key === "ArrowDown" && currentIndex < sections.length - 1) {
-      event.preventDefault();
-      goTo(currentIndex + 1);
-    } else if (event.key === "ArrowUp" && currentIndex > 0) {
-      event.preventDefault();
-      goTo(currentIndex - 1);
-    }
-  });
-
-  // Project cards: autoplay the preview loop while it is on screen, open the demo dialog on click.
-  // Playback starts after a short delay so cards scrolled straight past never start decoding.
-  const pendingPlay = new WeakMap<HTMLVideoElement, number>();
-  const previewObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const video = entry.target as HTMLVideoElement;
-        window.clearTimeout(pendingPlay.get(video));
-        if (entry.isIntersecting) {
-          pendingPlay.set(
-            video,
-            window.setTimeout(() => void video.play().catch(() => {}), 250),
-          );
-        } else {
-          video.pause();
-        }
-      }
-    },
-    { threshold: 0.25 },
-  );
   for (const card of document.querySelectorAll<HTMLButtonElement>("[data-open-project]")) {
     const preview = card.querySelector<HTMLVideoElement>("[data-preview-video]");
-    if (preview && !reducedMotion.matches) previewObserver.observe(preview);
+    if (preview) {
+      card.addEventListener("pointerenter", () => {
+        if (!reducedMotion.matches) void preview.play().catch(() => {});
+      });
+      card.addEventListener("pointerleave", () => preview.pause());
+    }
     card.addEventListener("click", () => {
+      preview?.pause();
       document.querySelector<HTMLDialogElement>(`[data-project-dialog="${card.dataset.openProject}"]`)?.showModal();
     });
   }
@@ -352,6 +185,7 @@ const status = [
     try {
       await navigator.clipboard.writeText(copyButton.dataset.copyEmail ?? "");
     } catch {
+      if (copyStatus) copyStatus.textContent = "Copy unavailable. Select the email address instead.";
       return;
     }
     if (copyLabel) copyLabel.textContent = "Copied";

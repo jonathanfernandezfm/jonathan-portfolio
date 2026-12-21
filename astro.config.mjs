@@ -9,7 +9,7 @@ export default defineConfig({
   server: { port: 4000 },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
   // Fonts are downloaded at build time and served from this domain: no render-blocking
-  // third-party stylesheet, and the display font for the H1 can be preloaded.
+  // third-party stylesheet, and the body font can be preloaded.
   experimental: {
     fonts: [
       {
@@ -20,16 +20,6 @@ export default defineConfig({
         styles: ['normal', 'italic'],
         subsets: ['latin'],
         fallbacks: ['system-ui', 'sans-serif'],
-      },
-      {
-        provider: fontProviders.google(),
-        name: 'Bricolage Grotesque',
-        cssVariable: '--font-bricolage',
-        weights: ['600 800'],
-        styles: ['normal'],
-        subsets: ['latin'],
-        fallbacks: ['system-ui', 'sans-serif'],
-        options: { experimental: { variableAxis: { opsz: [['12', '96']] } } },
       },
     ],
   },

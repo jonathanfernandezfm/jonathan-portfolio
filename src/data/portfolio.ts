@@ -314,11 +314,3 @@ export const socials = [
   { name: "X", url: "https://twitter.com/JonathanFdezM" },
   { name: "Instagram", url: "https://www.instagram.com/jonathanfdez_poak/" },
 ];
-
-export const sections = [
-  { id: "home", label: "Home", short: "Home" },
-  { id: "who", label: "Who I am", short: "Me" },
-  { id: "do", label: "What I do", short: "Do" },
-  { id: "built", label: "What I've built", short: "Built" },
-  { id: "contact", label: "Contact", short: "Contact" },
-] as const;

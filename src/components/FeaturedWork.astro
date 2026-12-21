@@ -1,0 +1,100 @@
+---
+import { projects } from "../data/portfolio";
+
+const selections = [
+  { slug: "merge", caption: "Coding agent workspace" },
+  { slug: "valannia", caption: "Game platform & infrastructure" },
+  { slug: "bulkamancer", caption: "3D figure library" },
+].map(({ slug, caption }) => {
+  const project = projects.find((item) => item.slug === slug);
+  if (!project?.media) throw new Error(`Missing featured work: ${slug}`);
+  const image = project.media.type === "video" ? project.media.poster : project.media.src;
+  return { project, caption, image };
+});
+---
+
+<section class="showcase" aria-label="Featured projects">
+  <div aria-live="polite" aria-atomic="true">
+    {selections.map(({ project, caption, image }, index) => (
+      <button
+        type="button"
+        data-feature
+        data-open-project={project.slug}
+        hidden={index !== 0}
+        class="group w-full text-left"
+      >
+        <span class="stage">
+          <img src={image} alt="" width="1440" height="900" loading={index ? "lazy" : "eager"} />
+        </span>
+        <span class="caption">
+          <strong class="text-lg tracking-tight group-hover:underline underline-offset-4">{project.title}</strong>
+          <span class="text-sm text-dim">{caption}</span>
+          <span class="sr-only">View details, project {index + 1} of {selections.length}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+  <div class="absolute bottom-0 right-0 flex gap-2">
+    {["Previous", "Next"].map((direction, i) => (
+      <button type="button" class="step" data-step={i ? 1 : -1} aria-label={`${direction} featured project`}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d={i ? "M4 12h16m-7-7 7 7-7 7" : "M20 12H4m7-7-7 7 7 7"} />
+        </svg>
+      </button>
+    ))}
+  </div>
+</section>
+
+<style>
+  .showcase {
+    position: relative;
+    min-width: 0;
+  }
+  .stage {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.36;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: #2547ab url("/signal.svg") center / cover;
+  }
+  img {
+    width: 83%;
+    height: auto;
+    border-radius: 0.45rem;
+    box-shadow: 0 2rem 3rem -1rem #001044a6, 0 0 0 1px #ffffff38;
+    transition: transform 300ms ease;
+  }
+  button:hover img { transform: translateY(-4px); }
+  .caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    margin-top: 1rem;
+    padding-right: 6rem;
+    min-height: 2.75rem;
+    align-content: center;
+  }
+  .step {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+  }
+  .step:hover { color: var(--color-on-accent); background: var(--color-accent); }
+</style>
+
+<script>
+  const slides = [...document.querySelectorAll<HTMLButtonElement>("[data-feature]")];
+  let selected = 0;
+  for (const control of document.querySelectorAll<HTMLButtonElement>("[data-step]")) {
+    control.addEventListener("click", () => {
+      slides[selected].hidden = true;
+      selected = (selected + Number(control.dataset.step) + slides.length) % slides.length;
+      slides[selected].hidden = false;
+    });
+  }
+</script>
