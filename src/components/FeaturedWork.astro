@@ -35,6 +35,7 @@ const selections = [
     ))}
   </div>
   <div class="slides">
+    <div class="aurora" aria-hidden="true"></div>
     {selections.map(({ project, caption, image }, index) => (
       <button
         type="button"
@@ -68,18 +69,47 @@ const selections = [
   }
   .slides { display: grid; }
   /* Stack all captions in one cell so the tallest one sets the height. */
-  .slides::before, [data-feature] {
+  .aurora, [data-feature] {
     grid-area: 1 / 1;
     align-self: start;
+    position: relative;
   }
-  .slides::before, .stage {
+  .aurora, .stage {
     aspect-ratio: 1.36;
     border-radius: 0.75rem;
   }
-  .slides::before {
-    content: "";
+  .aurora {
     width: 100%;
-    background: #2547ab url("/signal.svg") center / cover;
+    overflow: hidden;
+    isolation: isolate;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 2% 16%, #183875, transparent 54%),
+      radial-gradient(ellipse at 105% 88%, #0c7379, transparent 47%),
+      #08152f;
+  }
+  .aurora::before, .aurora::after {
+    content: "";
+    position: absolute;
+  }
+  .aurora::before {
+    inset: -25%;
+    transform: rotate(-26deg);
+    background:
+      radial-gradient(
+        ellipse 52% 25% at 50% 30%, transparent 40%, #57e5d6cc 60%,
+        #3fb3e4aa 65%, #2353bf55 77%, transparent 98%
+      ),
+      radial-gradient(
+        ellipse 54% 26% at 51% 85%, transparent 42%, #87dac9 56%,
+        #3d82db 70%, #2f51ae99 82%, transparent 100%
+      );
+    filter: blur(1.07cqw);
+  }
+  .aurora::after {
+    inset: 0;
+    background: repeating-linear-gradient(105deg, transparent 2px, #e6fffa0f 4px, transparent 6px, transparent 8px);
+    mix-blend-mode: overlay;
   }
   [data-feature] { transition: opacity 450ms ease; }
   [data-feature][inert] { opacity: 0; }
