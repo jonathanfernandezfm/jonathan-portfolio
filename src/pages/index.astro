@@ -30,12 +30,22 @@ const github = socials.find((s) => s.name === "GitHub");
           and develop AI tools for engineers.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4 lg:gap-7">
-          <a class="flex items-center gap-3 rounded-md bg-accent px-5 py-3 font-bold text-on-accent hover:bg-accent-soft" href={`mailto:${personal.email}`}>
+          <a
+            class="flex items-center gap-3 rounded-md bg-accent px-5 py-3 font-bold text-on-accent hover:bg-accent-soft"
+            href={`mailto:${personal.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Icon name="mail" size={20} />
             Email me
           </a>
           {socials.slice(0, 2).map((social) => (
-            <a href={social.url} class="with-icon min-h-11 min-w-11 justify-center font-bold underline-offset-4 hover:underline">
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="with-icon min-h-11 min-w-11 justify-center font-bold underline-offset-4 hover:underline"
+            >
               <Icon name={social.name} size={21} />
               <span class="sr-only min-[460px]:not-sr-only">{social.name}</span>
             </a>
