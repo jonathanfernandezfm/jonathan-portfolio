@@ -2,7 +2,7 @@
   <style>
     svg { color: #1b47b8; }
     @media (prefers-color-scheme: dark) {
-      svg { color: #9cbbff; }
+      svg { color: #9dded6; }
     }
   </style>
   <circle cx="39" cy="9" r="6" fill="currentColor"/>
