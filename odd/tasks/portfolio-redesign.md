@@ -14,3 +14,12 @@ R3: pnpm exec astro check (zero diagnostics), pnpm build and git diff --check pa
 R4: Independent build, Astro check and git diff --check passed. Offline Chromium verified both themes, keyboard navigation, carousel and disclosures, all 12 dialogs with Escape and focus restoration, reduced motion and accessible size labels. No overflow at 12 widths from 320 to 1440 px. Other browsers and live destinations untested. RDD off.
 Rollback: revert the single second-pass commit after f36596b (R3 and R4 together) to restore the previous redesign.
 Next: user review of estimates; no push.
+
+## Featured project rotation (base cbf67db)
+The manual showcase hides two projects until visitors act. Rotate the same three projects automatically, with restrained motion that matches the blue stage. Limit edits to the featured showcase and necessary icons on feat/re-design. No push. Ordinary verification as above (no configured strict TDD or test runner).
+- [x] R5 Add a timed transition with progress, pause/resume and manual controls. Respect reduced motion, reading and keyboard interaction. Run pnpm exec astro check and pnpm build.
+- [x] R6 Validate timing, controls, dialogs, motion preferences and stable mobile/desktop layout in local Chromium; run git diff --check.
+R5: pnpm exec astro check (zero diagnostics), pnpm build and git diff --check passed. A single six-second progress ring drives timing and pauses; the slides share a fixed visual backdrop and reserved caption height.
+R6: Independent offline Chromium recorded 1 to 2 to 3 to 1 at six-second intervals. Ring, hover, pause/resume, keyboard, dialogs, offscreen suspension, reduced motion and manual arrows passed. No overlapping or jumping controls at 320/390/896/1024/1440px. git diff --check passed. Background tabs and other browsers untested. RDD off.
+Rollback: revert the carousel commit following cbf67db to restore manual-only navigation.
+Next: user review; no push.
