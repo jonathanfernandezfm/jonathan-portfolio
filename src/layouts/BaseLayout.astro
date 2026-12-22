@@ -118,7 +118,7 @@ const jsonLd = {
   <body>
     <a class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-surface focus:p-4" href="#content">Skip to content</a>
     <header class="masthead">
-      <div class="shell flex min-h-17 items-center justify-between gap-2 sm:min-h-20">
+      <div class="shell flex min-h-17 items-center gap-2 sm:min-h-20 sm:gap-7">
         <a class="wordmark" href="/#home" aria-label={`${personal.name} home`}>
           <svg width="76" height="46" viewBox="0 0 90 54" fill="none" aria-hidden="true">
             <circle cx="23" cy="10" r="3" fill="currentColor" />
@@ -128,10 +128,10 @@ const jsonLd = {
             </g>
           </svg>
         </a>
-        <nav class="flex items-center gap-2 text-sm min-[360px]:gap-4 sm:gap-[3vw] sm:text-base" aria-label="Portfolio">
-          <a href="/#who">Experience</a>
+        <nav class="ml-auto flex items-center gap-2.5 text-sm min-[380px]:gap-4 sm:gap-7 sm:text-base" aria-label="Portfolio">
           <a href="/#built">Work</a>
-          <a class="hidden sm:inline" href="/#do">Approach</a>
+          <a href="/#who">Experience</a>
+          <a class="hidden min-[440px]:inline" href="/#do">About</a>
           <a href="/#contact">Contact</a>
         </nav>
         <ThemeToggle />
