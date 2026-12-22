@@ -94,11 +94,8 @@ footer a:hover { text-decoration: underline; }
   padding-block: 0.75rem;
   transition: color 150ms ease;
 }
-.masthead a[href="/#who"] { --link-color: light-dark(#793ab1, #d7afff); }
-.masthead a[href="/#do"] { --link-color: var(--color-available); }
-.masthead a[href="/#contact"] { --link-color: light-dark(#ad3a24, #ffa38c); }
 .masthead nav a:is(:hover, :focus-visible) {
-  color: var(--link-color, var(--color-accent));
+  color: var(--color-accent);
   text-decoration: underline;
 }
 
