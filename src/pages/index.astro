@@ -15,7 +15,7 @@ const github = socials.find((s) => s.name === "GitHub");
 <BaseLayout>
   <main class="shell" id="content">
     <section id="home" class="hero">
-      <div class="intro">
+      <div>
         <p class="flex items-center gap-2.5 text-sm font-bold text-available">
           <span class="size-2 rounded-full bg-current" aria-hidden="true"></span>
           Open to new projects
@@ -163,24 +163,21 @@ const github = socials.find((s) => s.name === "GitHub");
     align-items: center;
     padding-block: clamp(3rem, 7vw, 7rem);
   }
-  .intro {
-    position: relative;
-    isolation: isolate;
-  }
-  .intro::before {
+  main::before {
     content: "";
-    position: absolute;
+    position: fixed;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
-    inset: -2rem -4% 0;
-    background: url("/media/terminal-560.webp") right top / min(100%, 38rem) auto no-repeat;
-    opacity: 0.12;
+    background: url("/media/terminal-1120.webp") center / cover no-repeat;
+    opacity: 0.04;
   }
-  :global([data-theme="dark"]) .intro::before {
+  :global([data-theme="dark"]) main::before {
     filter: invert(1) hue-rotate(180deg);
+    opacity: 0.05;
   }
-  @media (min-resolution: 1.5dppx) {
-    .intro::before { background-image: url("/media/terminal-1120.webp"); }
+  @media (forced-colors: active), (prefers-contrast: more), print {
+    main::before { content: none; }
   }
   h1 {
     font-size: clamp(2.75rem, 15vw, 6.7rem);
